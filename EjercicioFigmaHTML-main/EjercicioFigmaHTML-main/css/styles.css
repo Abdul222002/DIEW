@@ -1,0 +1,868 @@
+/* ============================================
+   MI LIBRERÍA - HOJA DE ESTILOS PRINCIPAL
+   Autor: [Tu nombre]
+   Descripción: Estilos para el sitio web Libro Alado
+   Tecnologías: CSS Grid + Flexbox
+   ============================================ */
+
+/* ============================================
+   RESET Y ESTILOS GLOBALES
+   Eliminamos márgenes y padding por defecto del navegador
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Incluye padding y border en el ancho total */
+}
+
+/* ============================================
+   VARIABLES CSS (Custom Properties)
+   Definimos colores, fuentes y espaciados reutilizables
+   ============================================ */
+:root {
+  /* ========== COLORES PRINCIPALES ========== */
+  --color-primary: #940BEB; /* Violeta principal: Logo, botones, precios, enlaces */
+  --color-primary-hover: #C511EB; /* Violeta hover: Botones hover, elementos activos */
+  --color-primary-light: #E385F6; /* Violeta claro: Gradientes suaves, decoración */
+  
+  /* ========== FONDOS ========== */
+  --color-background: #FDFBFF; /* Fondo general de la página */
+  --color-white: #FFFFFF; /* Cards, header, navegación */
+  --color-bg-hero: #F9F2FD; /* Hero sections, hover states */
+  --color-border: #E9D5F3; /* Bordes, separadores */
+  
+  /* ========== TEXTOS ========== */
+  --color-text-primary: #1F1A1C; /* Títulos principales */
+  --color-text-body: #5D5F6B; /* Párrafos y descripciones */
+  --color-text-secondary: #7B7D87; /* Placeholders y texto secundario */
+  
+  /* ========== FOOTER ========== */
+  --color-footer-start: #630875; /* Inicio del gradiente del footer */
+  --color-footer-end: #32043B; /* Fin del gradiente del footer */
+  
+  /* ========== GRADIENTES ========== */
+  --gradient-primary: linear-gradient(135deg, #940BEB, #C511EB); /* Gradiente principal */
+  --gradient-soft: linear-gradient(135deg, #C511EB, #E385F6); /* Gradiente suave */
+  --gradient-footer: linear-gradient(180deg, #630875, #32043B); /* Gradiente footer */
+  
+  /* ========== SOMBRAS ========== */
+  --shadow-card: 0 2px 8px rgba(148, 11, 235, 0.1); /* Sombra suave con tono violeta */
+  --shadow-hover: 0 8px 16px rgba(148, 11, 235, 0.2); /* Sombra hover más pronunciada */
+  --shadow-subtle: 0 1px 3px rgba(148, 11, 235, 0.05); /* Sombra muy sutil */
+
+  /* Tipografía: Aplicamos las fuentes de Google Fonts importadas */
+  --font-heading: "Outfit", sans-serif; /* Para títulos y encabezados */
+  --font-body: "Inter", sans-serif; /* Para texto del cuerpo */
+
+  /* Espaciado consistente */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* Bordes y sombras */
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+}
+
+/* ============================================
+   ESTILOS GLOBALES DEL BODY
+   Configuración base del documento
+   ============================================ */
+body {
+  font-family: var(--font-body); /* Fuente Inter para todo el texto */
+  background-color: var(--color-background); /* Fondo #FDFBFF */
+  color: var(--color-text-body); /* Color de texto por defecto */
+  line-height: 1.6; /* Altura de línea para mejor legibilidad */
+}
+
+/* ============================================
+   HEADER - CABECERA DEL SITIO
+   Contiene logo y nombre de la marca
+   Usa Flexbox para alinear elementos horizontalmente
+   ============================================ */
+.site-header {
+  background-color: var(--color-white); /* Fondo blanco */
+  padding: var(--spacing-lg) var(--spacing-2xl); /* Espaciado interno */
+  box-shadow: var(--shadow-card); /* Sombra sutil debajo del header */
+}
+
+.header-content {
+  display: flex; /* Flexbox para alinear logo y título */
+  align-items: center; /* Centra verticalmente los elementos */
+  gap: var(--spacing-md); /* Espacio entre logo y título */
+  max-width: 1400px; /* Ancho máximo del contenedor */
+  margin: 0 auto; /* Centra el contenedor horizontalmente */
+}
+
+/* Logo: Ajustamos el tamaño - MÁS GRANDE Y REDONDEADO */
+.logo {
+  height: 70px; /* Altura aumentada de 50px a 70px */
+  width: auto; /* Mantiene proporción */
+  border-radius: 12px; /* Bordes redondeados modernos */
+  box-shadow: 0 2px 8px rgba(148, 11, 235, 0.15); /* Sombra sutil */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave */
+}
+
+/* Hover en el logo */
+.logo:hover {
+  transform: scale(1.05); /* Pequeño aumento al pasar el ratón */
+  box-shadow: 0 4px 12px rgba(148, 11, 235, 0.25); /* Sombra más pronunciada */
+}
+
+/* Título del sitio (h1) */
+.site-title {
+  font-family: var(--font-heading); /* Fuente Outfit para el título */
+  font-size: 1.8rem; /* Tamaño grande */
+  font-weight: 700; /* Peso bold */
+  color: var(--color-text-primary); /* Color #1F1A1C */
+  background: var(--gradient-primary); /* Gradiente violeta */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Los textos "ALADO" se muestran en morado según el logo */
+.site-title::after {
+  content: "";
+}
+
+/* ============================================
+   NAVIGATION - BARRA DE NAVEGACIÓN
+   Contiene buscador (izquierda) y menú (derecha)
+   Usa Flexbox con space-between
+   ============================================ */
+.main-nav {
+  background-color: var(--color-white); /* Fondo blanco */
+  padding: var(--spacing-md) var(--spacing-2xl); /* Espaciado interno */
+  border-bottom: 2px solid var(--color-border); /* Borde inferior con #E9D5F3 */
+}
+
+.nav-container {
+  display: flex; /* Flexbox para distribuir buscador y menú */
+  justify-content: space-between; /* Separa elementos a los extremos */
+  align-items: center; /* Centra verticalmente */
+  max-width: 1400px; /* Ancho máximo */
+  margin: 0 auto; /* Centra horizontalmente */
+}
+
+/* Formulario de búsqueda */
+.search-form {
+  flex: 0 0 300px; /* Ancho fijo de 300px */
+}
+
+/* Input de búsqueda */
+.search-input {
+  width: 100%; /* Ocupa todo el ancho del formulario */
+  padding: var(--spacing-sm) var(--spacing-md); /* Espaciado interno */
+  border: 2px solid var(--color-border); /* Borde #E9D5F3 */
+  border-radius: var(--border-radius-sm); /* Esquinas redondeadas */
+  font-family: var(--font-body); /* Fuente Inter */
+  font-size: 0.95rem; /* Tamaño de fuente */
+  color: var(--color-text-body); /* Color de texto */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transición suave */
+}
+
+.search-input::placeholder {
+  color: var(--color-text-secondary); /* Color placeholder #7B7D87 */
+}
+
+/* Efecto hover en el input de búsqueda */
+.search-input:focus {
+  outline: none; /* Elimina outline por defecto */
+  border-color: var(--color-primary); /* Cambia el borde a morado */
+}
+
+/* Lista de enlaces de navegación */
+.nav-links {
+  display: flex; /* Flexbox para alinear horizontalmente */
+  list-style: none; /* Elimina bullets de la lista */
+  gap: var(--spacing-xl); /* Espacio entre enlaces */
+}
+
+/* Enlaces individuales de navegación */
+.nav-link {
+  text-decoration: none; /* Elimina subrayado */
+  color: var(--color-text-body); /* Color #5D5F6B */
+  font-family: var(--font-body); /* Fuente Inter */
+  font-weight: 500; /* Peso medium */
+  font-size: 0.95rem; /* Tamaño de fuente */
+  transition: color 0.3s ease, transform 0.3s ease; /* Transiciones suaves */
+  position: relative; /* Para efecto de subrayado */
+  padding-bottom: 4px; /* Espacio para el subrayado */
+}
+
+/* Efecto de subrayado en hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transition: width 0.3s ease;
+}
+
+/* Hover en enlaces de navegación - MEJORADO */
+.nav-link:hover {
+  color: var(--color-primary); /* Cambia a violeta */
+  transform: translateY(-2px); /* Pequeño desplazamiento hacia arriba */
+}
+
+.nav-link:hover::after {
+  width: 100%; /* Expande el subrayado */
+}
+
+/* Enlace activo (página actual) */
+.nav-link.active {
+  color: var(--color-primary); /* Color violeta */
+  font-weight: 600; /* Peso más bold */
+}
+
+.nav-link.active::after {
+  width: 100%; /* Subrayado completo para enlace activo */
+}
+
+/* ============================================
+   MAIN CONTENT - CONTENIDO PRINCIPAL
+   Sección principal de la página de inicio
+   ============================================ */
+.main-content {
+  max-width: 1400px; /* Ancho máximo del contenido */
+  margin: 0 auto; /* Centra horizontalmente */
+  padding: var(--spacing-2xl) var(--spacing-xl); /* Espaciado interno */
+}
+
+/* ============================================
+   HERO SECTION - SECCIÓN DE PRESENTACIÓN
+   Layout con Flexbox: Texto (izquierda) + Imagen (derecha)
+   ============================================ */
+.hero-section {
+  margin-bottom: var(--spacing-2xl); /* Espacio inferior */
+}
+
+.hero-container {
+  display: flex; /* Flexbox para dos columnas */
+  gap: var(--spacing-2xl); /* Espacio entre texto e imagen */
+  align-items: center; /* Centra verticalmente */
+  background-color: var(--color-bg-hero); /* Fondo suave #F9F2FD */
+  padding: var(--spacing-2xl); /* Espaciado interno */
+  border-radius: var(--border-radius-md); /* Esquinas redondeadas */
+  box-shadow: var(--shadow-card); /* Sombra de tarjeta */
+  border: 2px solid var(--color-border); /* Borde sutil */
+}
+
+/* Contenedor de texto del hero (izquierda) */
+.hero-text {
+  flex: 1; /* Toma el espacio disponible */
+}
+
+/* Título principal del hero */
+.hero-title {
+  font-family: var(--font-heading); /* Fuente Outfit */
+  font-size: 2.5rem; /* Tamaño grande */
+  font-weight: 800; /* Peso extra bold */
+  color: var(--color-text-primary); /* Color #1F1A1C */
+  margin-bottom: var(--spacing-lg); /* Espacio inferior */
+  line-height: 1.2; /* Altura de línea compacta */
+}
+
+/* Texto destacado en morado */
+.highlight {
+  color: var(--color-primary); /* Color morado */
+}
+
+/* Descripción del hero */
+.hero-description {
+  font-size: 1rem; /* Tamaño normal */
+  color: var(--color-text-body); /* Color #5D5F6B */
+  margin-bottom: var(--spacing-md); /* Espacio inferior */
+  line-height: 1.8; /* Mayor altura de línea para legibilidad */
+}
+
+/* Botón principal (CTA - Call To Action) */
+.btn-primary {
+  display: inline-block; /* Permite padding y margin */
+  background: var(--gradient-primary); /* Gradiente #940BEB → #C511EB */
+  color: var(--color-white); /* Texto blanco */
+  padding: var(--spacing-md) var(--spacing-xl); /* Espaciado interno */
+  border-radius: var(--border-radius-sm); /* Esquinas redondeadas */
+  text-decoration: none; /* Sin subrayado */
+  font-family: var(--font-body); /* Fuente Inter */
+  font-weight: 600; /* Peso semibold */
+  font-size: 1rem; /* Tamaño de fuente */
+  margin-top: var(--spacing-md); /* Espacio superior */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; /* Transiciones suaves */
+  box-shadow: var(--shadow-card); /* Sombra */
+}
+
+/* Efecto hover en el botón */
+.btn-primary:hover {
+  transform: translateY(-2px); /* Levanta el botón ligeramente */
+  box-shadow: var(--shadow-hover); /* Sombra más pronunciada */
+  background: var(--gradient-soft); /* Gradiente más claro en hover */
+}
+
+/* Contenedor de imagen del hero (derecha) */
+.hero-image {
+  flex: 1; /* Toma el espacio disponible */
+  max-width: 500px; /* Ancho máximo de la imagen */
+}
+
+/* Imagen de la biblioteca */
+.library-img {
+  width: 100%; /* Ocupa todo el ancho del contenedor */
+  height: auto; /* Mantiene proporción */
+  border-radius: var(--border-radius-md); /* Esquinas redondeadas */
+  box-shadow: var(--shadow-card); /* Sombra */
+}
+
+/* ============================================
+   FEATURED SECTION - SECCIÓN DE ARTÍCULOS DESTACADOS
+   Grid de productos con 4 columnas
+   ============================================ */
+.featured-section {
+  margin-bottom: var(--spacing-2xl); /* Espacio inferior */
+}
+
+
+/* Título de sección */
+.section-title {
+  font-family: var(--font-heading); /* Fuente Outfit */
+  font-size: 2rem; /* Tamaño grande */
+  font-weight: 700; /* Peso bold */
+  color: var(--color-text-primary); /* Color #1F1A1C */
+  margin-bottom: var(--spacing-sm); /* Espacio inferior */
+}
+
+/* Subtítulo de sección */
+.section-subtitle {
+  font-size: 1rem; /* Tamaño normal */
+  color: var(--color-text-body); /* Color #5D5F6B */
+  margin-bottom: var(--spacing-xl); /* Espacio inferior */
+}
+
+/* Grid de productos - 4 COLUMNAS usando CSS GRID */
+.products-grid {
+  display: grid; /* Activa CSS Grid */
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas de igual ancho */
+  gap: var(--spacing-lg); /* Espacio entre tarjetas */
+}
+
+/* Botones de precio más pequeños en sección destacada */
+.featured-section .product-price {
+  font-size: 0.9rem; /* Tamaño más pequeño */
+  padding: 6px 12px; /* Padding reducido */
+}
+
+
+/* ============================================
+   PRODUCT CARD - TARJETA DE PRODUCTO
+   Estructura vertical con Flexbox
+   Incluye: Badge (opcional) → Imagen → Título → Descripción → Precio
+   ============================================ */
+.product-card {
+  background-color: var(--color-white); /* Fondo blanco */
+  border-radius: var(--border-radius-md); /* Esquinas redondeadas */
+  padding: var(--spacing-md); /* Espaciado interno */
+  box-shadow: var(--shadow-card); /* Sombra de tarjeta */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transiciones */
+  position: relative; /* Para posicionar el badge absoluto */
+  display: flex; /* Flexbox para estructura vertical */
+  flex-direction: column; /* Dirección vertical */
+}
+
+/* Efecto hover en tarjeta de producto */
+.product-card:hover {
+  transform: translateY(-4px); /* Levanta la tarjeta */
+  box-shadow: var(--shadow-hover); /* Sombra más pronunciada */
+}
+
+/* Badge - Etiqueta FUERA de la tarjeta (esquina superior derecha) */
+.badge {
+  position: absolute; /* Posicionamiento absoluto */
+  top: -8px; /* FUERA de la tarjeta (negativo) */
+  right: var(--spacing-sm); /* Distancia desde la derecha */
+  background: var(--gradient-soft); /* Gradiente #C511EB → #E385F6 */
+  color: var(--color-white); /* Texto blanco */
+  padding: 6px 14px; /* Espaciado interno un poco mayor */
+  border-radius: 16px; /* Esquinas muy redondeadas (píldora) */
+  font-size: 0.75rem; /* Tamaño pequeño */
+  font-weight: 600; /* Peso semibold */
+  font-family: var(--font-body); /* Fuente Inter */
+  z-index: 10; /* Por encima de todo */
+  box-shadow: 0 2px 8px rgba(148, 11, 235, 0.25); /* Sombra para destacar */
+}
+
+/* Título del producto */
+.product-title {
+  font-family: var(--font-heading); /* Fuente Outfit */
+  font-size: 1.1rem; /* Tamaño mediano */
+  font-weight: 600; /* Peso semibold */
+  color: var(--color-text-primary); /* Color #1F1A1C */
+  margin-bottom: var(--spacing-sm); /* Espacio inferior */
+}
+
+/* Contenedor de imagen del producto */
+.product-image-wrapper {
+  width: 100%; /* Ancho completo */
+  aspect-ratio: 3/4; /* Proporción 3:4 (típica de libros) */
+  overflow: hidden; /* Oculta desbordamiento */
+  border-radius: var(--border-radius-sm); /* Esquinas redondeadas */
+  margin-bottom: var(--spacing-md); /* Espacio inferior */
+  background-color: var(--color-bg-hero); /* Fondo suave #F9F2FD */
+}
+
+/* Imagen del producto */
+.product-image {
+  width: 100%; /* Ancho completo */
+  height: 100%; /* Alto completo */
+  object-fit: cover; /* Cubre el contenedor manteniendo proporción */
+  display: block; /* Elimina espacio debajo de la imagen */
+}
+
+/* Descripción del producto */
+.product-description {
+  font-size: 0.9rem; /* Tamaño pequeño */
+  color: var(--color-text-body); /* Color #5D5F6B */
+  margin-bottom: var(--spacing-sm); /* Espacio inferior */
+  flex: 1; /* Toma espacio restante (empuja el precio abajo) */
+}
+
+/* Género del producto (en página de tienda) */
+.product-genre {
+  font-size: 0.85rem; /* Tamaño pequeño */
+  color: var(--color-primary); /* Color morado */
+  font-weight: 500; /* Peso medium */
+  margin-bottom: 4px; /* Espacio inferior mínimo */
+}
+
+/* Autor del producto */
+.product-author {
+  font-size: 0.9rem; /* Tamaño pequeño */
+  color: var(--color-text-primary); /* Color #1F1A1C */
+  font-weight: 600; /* Peso semibold */
+  margin-bottom: 4px; /* Espacio inferior mínimo */
+}
+
+/* Contenedor para precio y botón (horizontal) */
+.product-actions {
+  display: flex; /* Flexbox horizontal */
+  align-items: center; /* Alineación vertical centrada */
+  gap: var(--spacing-md); /* Espacio entre precio y botón */
+  margin-top: var(--spacing-md); /* Espacio superior */
+}
+
+/* Precio del producto - TEXTO (en layout horizontal) */
+.product-price {
+  font-size: 1.1rem; /* Tamaño reducido */
+  font-weight: 700; /* Peso bold */
+  color: var(--color-primary); /* Color violeta */
+  white-space: nowrap; /* No rompe en varias líneas */
+  flex-shrink: 0; /* No se encoge */
+}
+
+/* Botón Añadir al Carrito (en layout horizontal) */
+.add-to-cart-btn {
+  flex: 1; /* Toma el espacio restante */
+  padding: 8px 12px; /* Padding reducido para botón más pequeño */
+  background: var(--gradient-primary); /* Gradiente violeta */
+  color: var(--color-white); /* Texto blanco */
+  border: none; /* Sin borde */
+  border-radius: var(--border-radius-sm); /* Esquinas redondeadas */
+  font-family: var(--font-body); /* Fuente Inter */
+  font-weight: 600; /* Peso semibold */
+  font-size: 0.85rem; /* Tamaño más pequeño */
+  cursor: pointer; /* Cursor de mano */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; /* Transiciones */
+  box-shadow: 0 2px 6px rgba(148, 11, 235, 0.2); /* Sombra inicial */
+  display: flex; /* Flexbox para alinear icono y texto */
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+  gap: 6px; /* Espacio entre icono y texto reducido */
+}
+
+/* Hover en botón de carrito */
+.add-to-cart-btn:hover {
+  transform: translateY(-2px); /* Levanta el botón */
+  box-shadow: 0 4px 12px rgba(148, 11, 235, 0.4); /* Sombra más pronunciada */
+  background: var(--gradient-soft); /* Gradiente más claro */
+}
+
+/* Icono del carrito */
+.cart-icon {
+  font-size: 1rem; /* Tamaño del icono */
+}
+
+/* Badge de audio premium */
+.audio-badge {
+  font-size: 0.75rem; /* Tamaño muy pequeño */
+  background: var(--gradient-soft); /* Gradiente suave */
+  padding: 2px 8px; /* Espaciado interno pequeño */
+  border-radius: 8px; /* Esquinas redondeadas */
+  margin-left: var(--spacing-xs); /* Espacio a la izquierda */
+}
+
+/* ============================================
+   STORE LOCATOR - SECCIÓN DE LOCALIZADOR DE TIENDAS
+   Layout con Flexbox: Mapa (izquierda) + Lista (derecha)
+   ============================================ */
+.store-locator {
+  margin-bottom: var(--spacing-2xl); /* Espacio inferior */
+}
+
+.store-container {
+  display: flex; /* Flexbox para dos columnas */
+  gap: var(--spacing-xl); /* Espacio entre mapa y lista */
+  align-items: flex-start; /* Alinea arriba */
+}
+
+/* Mapa de tiendas (izquierda) */
+.store-map {
+  flex: 1; /* Toma la mitad del espacio */
+  max-width: 50%; /* Máximo 50% del ancho */
+}
+
+/* Imagen del mapa */
+.map-image {
+  width: 100%; /* Ancho completo */
+  height: auto; /* Mantiene proporción */
+  border-radius: var(--border-radius-md); /* Esquinas redondeadas */
+  box-shadow: var(--shadow-card); /* Sombra */
+}
+
+/* Lista de tiendas (derecha) */
+.store-list {
+  flex: 1; /* Toma la otra mitad del espacio */
+  display: flex; /* Flexbox vertical */
+  flex-direction: column; /* Dirección vertical */
+  gap: var(--spacing-md); /* Espacio entre items */
+}
+
+/* Item individual de tienda - CON HOVER ELEGANTE */
+.store-item {
+  background-color: var(--color-white); /* Fondo blanco */
+  padding: var(--spacing-md); /* Espaciado interno */
+  border-radius: var(--border-radius-sm); /* Esquinas redondeadas */
+  box-shadow: var(--shadow-card); /* Sombra */
+  border: 2px solid transparent; /* Borde transparente inicial */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease; /* Transiciones */
+  cursor: pointer; /* Cursor de mano */
+}
+
+/* Hover en ubicaciones de tiendas */
+.store-item:hover {
+  transform: translateY(-4px) scale(1.02); /* Levanta y aumenta ligeramente */
+  box-shadow: 0 8px 20px rgba(148, 11, 235, 0.2); /* Sombra violeta */
+  background-color: var(--color-bg-hero); /* Fondo suave violeta */
+  border-color: var(--color-primary); /* Borde violeta */
+}
+
+/* Nombre de la tienda */
+.store-name {
+  font-family: var(--font-heading); /* Fuente Outfit */
+  font-size: 1.1rem; /* Tamaño mediano */
+  font-weight: 600; /* Peso semibold */
+  color: var(--color-text-primary); /* Color #1F1A1C */
+  margin-bottom: var(--spacing-xs); /* Espacio inferior */
+}
+
+/* Dirección de la tienda */
+.store-address {
+  font-size: 0.9rem; /* Tamaño pequeño */
+  color: var(--color-text-body); /* Color #5D5F6B */
+  margin-bottom: var(--spacing-xs); /* Espacio inferior */
+}
+
+/* Distancia a la tienda */
+.store-distance {
+  font-size: 0.85rem; /* Tamaño pequeño */
+  color: var(--color-primary); /* Color morado */
+  font-weight: 600; /* Peso semibold */
+}
+
+/* ============================================
+   STORE PAGE - PÁGINA DE TIENDA
+   Layout principal con Flexbox
+   Sidebar (25%) + Productos (75%)
+   ============================================ */
+.store-main {
+  max-width: 1400px; /* Ancho máximo */
+  margin: 0 auto; /* Centra horizontalmente */
+  padding: var(--spacing-2xl) var(--spacing-xl); /* Espaciado interno */
+}
+
+.store-layout {
+  display: flex; /* Flexbox para dos columnas */
+  gap: var(--spacing-xl); /* Espacio entre sidebar y productos */
+  align-items: flex-start; /* Alinea arriba */
+}
+
+/* ============================================
+   SIDEBAR - PANEL LATERAL DE CATEGORÍAS (25% del ancho)
+   aside: Elemento semántico para contenido lateral
+   ============================================ */
+.sidebar {
+  flex: 0 0 25%; /* Ancho fijo del 25% */
+  position: sticky; /* Se mantiene visible al hacer scroll */
+  top: var(--spacing-lg); /* Distancia desde arriba al hacer scroll */
+}
+
+/* Panel de categorías */
+.categories-panel {
+  background-color: var(--color-white); /* Fondo blanco */
+  padding: var(--spacing-lg); /* Espaciado interno */
+  border-radius: var(--border-radius-md); /* Esquinas redondeadas */
+  box-shadow: var(--shadow-card); /* Sombra */
+  border: 2px solid var(--color-border); /* Borde #E9D5F3 */
+}
+
+/* Título del panel de categorías */
+.categories-title {
+  font-family: var(--font-heading); /* Fuente Outfit */
+  font-size: 1.2rem; /* Tamaño mediano */
+  font-weight: 700; /* Peso bold */
+  color: var(--color-text-primary); /* Color #1F1A1C */
+  margin-bottom: var(--spacing-md); /* Espacio inferior */
+  text-align: center; /* Centrado */
+}
+
+/* Lista de categorías */
+.categories-list {
+  list-style: none; /* Sin bullets */
+}
+
+/* Enlaces de categoría - HOVER MEJORADO */
+.category-link {
+  display: block; /* Bloque completo (clickeable en toda el área) */
+  padding: var(--spacing-sm) var(--spacing-md); /* Espaciado interno */
+  text-decoration: none; /* Sin subrayado */
+  color: var(--color-text-body); /* Color #5D5F6B */
+  font-family: var(--font-body); /* Fuente Inter */
+  font-size: 0.95rem; /* Tamaño normal */
+  border-radius: var(--border-radius-sm); /* Esquinas redondeadas */
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; /* Transiciones */
+  margin-bottom: var(--spacing-xs); /* Espacio inferior */
+  border: 2px solid transparent; /* Borde transparente */
+}
+
+/* Hover en enlaces de categoría - CLARAMENTE INTERACTIVO */
+.category-link:hover {
+  background-color: var(--color-bg-hero); /* Fondo suave #F9F2FD */
+  color: var(--color-primary); /* Texto violeta */
+  transform: translateX(4px); /* Desplazamiento a la derecha */
+  box-shadow: 0 2px 8px rgba(148, 11, 235, 0.15); /* Sombra sutil */
+  border-color: var(--color-border); /* Borde visible */
+}
+
+/* Categoría activa */
+.category-link.active {
+  background: var(--gradient-primary); /* Gradiente violeta */
+  color: var(--color-white); /* Texto blanco */
+  font-weight: 600; /* Peso semibold */
+  box-shadow: 0 3px 10px rgba(148, 11, 235, 0.3); /* Sombra */
+}
+
+/* Hover en categoría activa */
+.category-link.active:hover {
+  transform: translateX(4px); /* Mantiene el desplazamiento */
+  background: var(--gradient-soft); /* Gradiente más claro */
+}
+
+/* ============================================
+   PRODUCTS AREA - ÁREA DE PRODUCTOS (75% del ancho)
+   ============================================ */
+.products-area {
+  flex: 1; /* Toma el 75% restante del espacio */
+}
+
+/* Grid de productos de la tienda - 4 COLUMNAS usando CSS GRID */
+.store-products-grid {
+  display: grid; /* Activa CSS Grid */
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas de igual ancho */
+  gap: var(--spacing-lg); /* Espacio entre tarjetas */
+}
+
+/* ============================================
+   FOOTER - PIE DE PÁGINA
+   Grid de 3 COLUMNAS IGUALES usando CSS GRID
+   Diseño mejorado con mejor jerarquía visual
+   ============================================ */
+.site-footer {
+  background: var(--gradient-footer); /* Gradiente #630875 → #32043B */
+  color: var(--color-white); /* Texto blanco */
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md); /* Padding reducido */
+  margin-top: var(--spacing-xl); /* Espacio superior */
+  border-top: 3px solid var(--color-primary); /* Borde superior violeta */
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1); /* Sombra superior sutil */
+}
+
+.footer-container {
+  display: grid; /* Activa CSS Grid */
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas de igual ancho */
+  gap: var(--spacing-lg); /* Gap reducido */
+  max-width: 1400px; /* Ancho máximo */
+  margin: 0 auto; /* Centra horizontalmente */
+  align-items: start; /* Alinea al inicio */
+}
+
+/* Columna individual - mejor alineación */
+.footer-column {
+  padding: var(--spacing-sm); /* Padding reducido */
+}
+
+/* Columna central del footer (para centrar contenido) */
+.footer-center {
+  text-align: center; /* Centra el texto */
+  display: flex; /* Flexbox para centrar verticalmente */
+  flex-direction: column; /* Dirección vertical */
+  justify-content: center; /* Centra verticalmente */
+  align-items: center; /* Centra horizontalmente */
+  padding: var(--spacing-md); /* Padding moderado */
+  border-left: 2px solid rgba(255, 255, 255, 0.2); /* Borde izquierdo sutil */
+  border-right: 2px solid rgba(255, 255, 255, 0.2); /* Borde derecho sutil */
+}
+
+/* Tercera columna - alineación derecha para iconos sociales */
+.footer-column:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Alinea a la derecha */
+}
+
+/* Título de sección del footer */
+.footer-title {
+  font-family: var(--font-heading); /* Fuente Outfit */
+  font-size: 1.2rem; /* Tamaño más grande */
+  font-weight: 700; /* Peso bold */
+  margin-bottom: var(--spacing-md); /* Espacio inferior */
+  color: var(--color-white); /* Blanco puro */
+  text-transform: uppercase; /* Mayúsculas */
+  letter-spacing: 1px; /* Espaciado entre letras */
+  position: relative; /* Para añadir decoración */
+  padding-bottom: var(--spacing-sm); /* Espacio para la línea */
+}
+
+/* Línea decorativa debajo del título */
+.footer-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px; /* Ancho de la línea */
+  height: 3px; /* Grosor de la línea */
+  background: var(--gradient-primary); /* Gradiente violeta */
+  border-radius: 2px;
+}
+
+/* Centrar la línea decorativa en la columna central */
+.footer-center .footer-title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Alinear la línea a la derecha en la tercera columna */
+.footer-column:last-child .footer-title::after {
+  left: auto;
+  right: 0;
+}
+
+/* Lista de enlaces del footer */
+.footer-links {
+  list-style: none; /* Sin bullets */
+  margin-top: var(--spacing-sm); /* Espacio superior */
+}
+
+.footer-links li {
+  margin-bottom: var(--spacing-xs); /* Espacio entre items */
+}
+
+/* Enlaces del footer */
+.footer-link {
+  text-decoration: none; /* Sin subrayado por defecto */
+  color: rgba(255, 255, 255, 0.9); /* Blanco semi-transparente */
+  font-size: 0.95rem; /* Tamaño ligeramente mayor */
+  display: inline-block; /* Inline-block para mejor hover */
+  padding: 6px 0; /* Espaciado vertical */
+  transition: all 0.3s ease; /* Transición suave */
+  position: relative; /* Para efecto de subrayado */
+}
+
+/* Efecto de subrayado animado */
+.footer-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary-light);
+  transition: width 0.3s ease;
+}
+
+/* Hover en enlaces del footer */
+.footer-link:hover {
+  color: var(--color-primary-light); /* Cambia a violeta claro #E385F6 */
+  transform: translateX(4px); /* Pequeño desplazamiento */
+}
+
+.footer-link:hover::before {
+  width: 100%; /* Expande el subrayado */
+}
+
+/* Copyright */
+.copyright {
+  font-size: 1.1rem; /* Tamaño mayor */
+  font-weight: 700; /* Peso bold */
+  margin-bottom: var(--spacing-xs); /* Espacio inferior */
+  color: var(--color-white); /* Blanco puro */
+  letter-spacing: 0.5px; /* Espaciado entre letras */
+}
+
+/* Texto del copyright */
+.copyright-text {
+  font-size: 0.9rem; /* Tamaño pequeño */
+  color: rgba(255, 255, 255, 0.7); /* Blanco semi-transparente */
+  font-style: italic; /* Cursiva */
+}
+
+/* Contenedor de enlaces sociales */
+.social-links {
+  display: flex; /* Flexbox horizontal */
+  gap: var(--spacing-md); /* Espacio entre iconos */
+  justify-content: flex-end; /* Alinea a la derecha */
+  margin-top: var(--spacing-sm); /* Espacio superior */
+}
+
+/* Enlaces sociales individuales */
+.social-link {
+  font-size: 1.8rem; /* Tamaño más grande para emojis */
+  text-decoration: none; /* Sin subrayado */
+  transition: transform 0.3s ease, filter 0.3s ease; /* Transiciones suaves */
+  display: flex; /* Flexbox para centrar */
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+  width: 45px; /* Ancho fijo */
+  height: 45px; /* Alto fijo */
+  background: rgba(255, 255, 255, 0.1); /* Fondo semi-transparente */
+  border-radius: 50%; /* Círculo */
+  border: 2px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+  backdrop-filter: blur(10px); /* Efecto de desenfoque */
+}
+
+/* Hover en enlaces sociales */
+.social-link:hover {
+  transform: translateY(-4px) scale(1.1); /* Levanta y aumenta el tamaño */
+  background: rgba(255, 255, 255, 0.2); /* Fondo más visible */
+  border-color: var(--color-primary-light); /* Borde violeta */
+  filter: brightness(1.2); /* Aumenta el brillo */
+  box-shadow: 0 4px 12px rgba(148, 11, 235, 0.3); /* Sombra violeta */
+}
+
+/* ============================================
+   FIN DE LA HOJA DE ESTILOS
+   ============================================ */
+

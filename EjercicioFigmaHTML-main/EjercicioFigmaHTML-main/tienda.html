@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Meta información básica del sitio -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tienda online de Libro Alado - Libros y merchandising">
+    <title>Libro Alado - Tienda Online</title>
+    
+    <!-- Importación de fuentes de Google Fonts -->
+    <!-- Outfit: Fuente moderna para títulos, con peso bold (700) -->
+    <!-- Inter: Fuente clean y legible para texto del cuerpo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Enlace a la hoja de estilos externa -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    
+    <!-- ============================================ -->
+    <!-- CABECERA: Contiene el logo y nombre de marca -->
+    <!-- Usa Flexbox para centrar verticalmente los elementos -->
+    <!-- ============================================ -->
+    <header class="site-header">
+      <div class="header-content">
+        <!-- Logo de la empresa (imagen proporcionada por el usuario) -->
+        <img src="images/logo.png" alt="Logo Libro Alado" class="logo" />
+
+        <!-- Nombre de la marca usando h1 para SEO -->
+        <h1 class="site-title">Libro Alado</h1>
+      </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- BARRA DE NAVEGACIÓN: Idéntica a la página principal -->
+    <!-- ============================================ -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <form class="search-form" action="#" method="get">
+                <input 
+                    type="search" 
+                    name="buscar" 
+                    id="buscar" 
+                    class="search-input" 
+                    placeholder="Buscar libros..."
+                    aria-label="Buscar libros">
+            </form>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+                <li><a href="tienda.html" class="nav-link active">Tienda-online</a></li>
+                <li><a href="#" class="nav-link">Registro</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- CONTENIDO PRINCIPAL DE LA TIENDA -->
+    <!-- Layout: Flexbox con 2 columnas -->
+    <!-- - Sidebar (aside): 25% del ancho con categorías -->
+    <!-- - Área de productos (section): 75% del ancho con grid de productos -->
+    <!-- ============================================ -->
+    <main class="store-main">
+        <div class="store-layout">
+            
+            <!-- ============================================ -->
+            <!-- SIDEBAR - PANEL DE CATEGORÍAS (25% del ancho) -->
+            <!-- aside: HTML semántico para contenido lateral -->
+            <!-- ============================================ -->
+            <aside class="sidebar">
+                <div class="categories-panel">
+                    <h2 class="categories-title">CATEGORÍAS</h2>
+                    
+                    <!-- Lista de categorías / géneros -->
+                    <ul class="categories-list">
+                        <li>
+                            <a href="#" class="category-link active">
+                                ☐ Todos los productos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="category-link">
+                                ☐ Ficción
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="category-link">
+                                ☐ Libros
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="category-link">
+                                ☐ Bebidas
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="category-link">
+                                ☐ Otros
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- ============================================ -->
+            <!-- ÁREA DE PRODUCTOS (75% del ancho) -->
+            <!-- Grid de 4 columnas para mostrar todos los productos -->
+            <!-- ============================================ -->
+            <section class="products-area">
+                
+                <!-- Grid de productos: 4 columnas con gap uniforme -->
+                <!-- Incluye libros y merchandising (tazas) -->
+                <div class="store-products-grid">
+                    
+                    <!-- FILA 1: LIBROS -->
+                    
+                    <!-- Producto 1: El Aliento de los Dioses -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">El Aliento de los Dioses</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book1.png" alt="Portada de El Aliento de los Dioses" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Épica</p>
+                        <p class="product-author">Brandon Sanderson</p>
+                        <p class="product-description">El primer libro de la saga Warbreaker</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">18,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 2: Juramentada -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">Juramentada</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book2.png" alt="Portada de Juramentada" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía</p>
+                        <p class="product-author">Brandon Sanderson</p>
+                        <p class="product-description">El Archivo de las Tormentas continua</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">19,90 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 3: El Imperio Final -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">El Imperio Final</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book3.png" alt="Portada de El Imperio Final" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Épica</p>
+                        <p class="product-author">Brandon Sanderson</p>
+                        <p class="product-description">La saga Nacidos de la Bruma comienza</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">16,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 4: Escuadrón -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">Escuadrón</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book4.png" alt="Portada de Escuadrón" class="product-image">
+                        </div>
+                        <p class="product-genre">Ciencia Ficción</p>
+                        <p class="product-author">Brandon Sanderson</p>
+                        <p class="product-description">Vuela hacia la libertad y la esperanza</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">17,90 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+
+                    <!-- FILA 2: MÁS LIBROS -->
+                    
+                    <!-- Producto 5: El Gran Gatsby -->
+                    <article class="product-card">
+                        <h3 class="product-title">El Gran Gatsby</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book5.png" alt="Portada de El Gran Gatsby" class="product-image">
+                        </div>
+                        <p class="product-genre">Clásico</p>
+                        <p class="product-author">F. Scott Fitzgerald</p>
+                        <p class="product-description">Un sueño temporal sobre el sueño americano</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">22,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 6: El León, la Bruja y el Ropero -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">El León, la Bruja y el Ropero</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book6.png" alt="Portada de El León, la Bruja y el Ropero" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Infantil</p>
+                        <p class="product-author">C.S. Lewis</p>
+                        <p class="product-description">Las Crónicas de Narnia</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">15,90 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 7: La Daga sin Nombre -->
+                    <article class="product-card">
+                        <h3 class="product-title">La Daga sin Nombre</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book7.png" alt="Portada de La Daga sin Nombre" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía</p>
+                        <p class="product-author">Robin Hobb</p>
+                        <p class="product-description">El Asesino Real en acción</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">24,90 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 8: Juego de Tronos -->
+                    <article class="product-card">
+                        <h3 class="product-title">Juego de Tronos</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book8.png" alt="Portada de Juego de Tronos" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Oscura</p>
+                        <p class="product-author">George R.R. Martin</p>
+                        <p class="product-description">El primer libro de Canción de Hielo y Fuego</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">21,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- FILA 3: MÁS LIBROS -->
+                    
+                    <!-- Producto 9: Harry Potter -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">Harry Potter</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book12.png" alt="Portada de Harry Potter" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Juvenil</p>
+                        <p class="product-author">J.K. Rowling</p>
+                        <p class="product-description">La piedra filosofal</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">14,90 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 10: Harry Potter y el Misterio del Príncipe -->
+                    <article class="product-card">
+                        <h3 class="product-title">Harry Potter y el Misterio del Príncipe</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book13.png" alt="Portada de Harry Potter y el Misterio del Príncipe" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Juvenil</p>
+                        <p class="product-author">J.K. Rowling</p>
+                        <p class="product-description">El sexto libro de la saga</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">13,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 11: El Señor de los Anillos -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">El Señor de los Anillos</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book14.png" alt="Portada de El Señor de los Anillos" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Épica</p>
+                        <p class="product-author">J.R.R. Tolkien</p>
+                        <p class="product-description">La trilogía que definió un género</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">23,90 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Producto 12: El Hobbit -->
+                    <article class="product-card">
+                        <h3 class="product-title">El Hobbit</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/book15.png" alt="Portada de El Hobbit" class="product-image">
+                        </div>
+                        <p class="product-genre">Fantasía Clásica</p>
+                        <p class="product-author">J.R.R. Tolkien</p>
+                        <p class="product-description">La aventura de Bilbo Bolsón</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">11,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- FILA 4: MERCHANDISING (TAZAS) -->
+                    
+                    <!-- Taza 1 -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">Tazas</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/mug3.png" alt="Taza de café con diseño literario" class="product-image">
+                        </div>
+                        <p class="product-genre">Merchandising</p>
+                        <p class="product-author">Taza cerámica</p>
+                        <p class="product-description">Taza con diseño literario</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">15,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Taza 2 -->
+                    <article class="product-card">
+                        <h3 class="product-title">Tazas</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/mug1.png" alt="Taza de café Central Perk" class="product-image">
+                        </div>
+                        <p class="product-genre">Merchandising</p>
+                        <p class="product-author">Taza cerámica</p>
+                        <p class="product-description">Taza con diseño literario</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">15,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Taza 3 -->
+                    <article class="product-card">
+                        <h3 class="product-title">Tazas</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/mug2.png" alt="Taza de café Friends" class="product-image">
+                        </div>
+                        <p class="product-genre">Merchandising</p>
+                        <p class="product-author">Taza cerámica</p>
+                        <p class="product-description">Taza con diseño literario</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">15,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Taza 4 -->
+                    <article class="product-card">
+                        <h3 class="product-title">Tazas</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/mug5.png" alt="Taza de café minimalista" class="product-image">
+                        </div>
+                        <p class="product-genre">Merchandising</p>
+                        <p class="product-author">Taza cerámica</p>
+                        <p class="product-description">Taza con diseño literario</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">15,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- FILA 5: MÁS MERCHANDISING -->
+                    
+                    <!-- Taza 5 -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">Tazas</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/mug4.png" alt="Taza de viaje" class="product-image">
+                        </div>
+                        <p class="product-genre">Merchandising</p>
+                        <p class="product-author">Taza cerámica</p>
+                        <p class="product-description">Taza con diseño literario</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">15,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                    <!-- Taza 6 -->
+                    <article class="product-card">
+                        <span class="badge">Badge</span>
+                        <h3 class="product-title">Tazas</h3>
+                        <div class="product-image-wrapper">
+                            <img src="images/mug4.png" alt="Taza de café" class="product-image">
+                        </div>
+                        <p class="product-genre">Merchandising</p>
+                        <p class="product-author">Taza cerámica</p>
+                        <p class="product-description">Taza con diseño literario</p>
+                        <div class="product-actions">
+
+                          <p class="product-price">15,50 €</p>
+                        <button class="add-to-cart-btn">
+                            <span class="cart-icon">🛒</span>
+                            Añadir
+                        </button>
+ </div>
+                    </article>
+
+                </div> <!-- Fin del grid de productos -->
+            </section>
+
+        </div> <!-- Fin del layout principal de la tienda -->
+    </main>
+
+    <!-- ============================================ -->
+    <!-- PIE DE PÁGINA: Idéntico a la página principal -->
+    <!-- ============================================ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Enlaces de interés</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Política de privacidad</a></li>
+                    <li><a href="#" class="footer-link">Cookies</a></li>
+                    <li><a href="#" class="footer-link">Términos y condiciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column footer-center">
+                <p class="copyright">© 2026 Libro Alado</p>
+                <p class="copyright-text">Todos los derechos reservados</p>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Síguenos</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+                    <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

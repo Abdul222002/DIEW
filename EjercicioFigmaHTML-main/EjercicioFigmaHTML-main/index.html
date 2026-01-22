@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <!-- Meta información básica del sitio -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Libro Alado - Tu librería de confianza. Descubre historias que vuelan"
+    />
+    <title>Libro Alado - Inicio</title>
+
+    <!-- Importación de fuentes de Google Fonts -->
+    <!-- Outfit: Fuente moderna para títulos, con peso bold (700) -->
+    <!-- Inter: Fuente clean y legible para texto del cuerpo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Enlace a la hoja de estilos externa -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ============================================ -->
+    <!-- CABECERA: Contiene el logo y nombre de marca -->
+    <!-- Usa Flexbox para centrar verticalmente los elementos -->
+    <!-- ============================================ -->
+    <header class="site-header">
+      <div class="header-content">
+        <!-- Logo de la empresa (imagen proporcionada por el usuario) -->
+        <img src="images/logo.png" alt="Logo Libro Alado" class="logo" />
+
+        <!-- Nombre de la marca usando h1 para SEO -->
+        <h1 class="site-title">Libro Alado</h1>
+      </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- BARRA DE NAVEGACIÓN -->
+    <!-- Lado izquierdo: Formulario de búsqueda -->
+    <!-- Lado derecho: Enlaces de navegación principal -->
+    <!-- Usa Flexbox con space-between para separar ambas secciones -->
+    <!-- ============================================ -->
+    <nav class="main-nav">
+      <div class="nav-container">
+        <!-- Formulario de búsqueda (lado izquierdo) -->
+        <form class="search-form" action="#" method="get">
+          <input
+            type="search"
+            name="buscar"
+            id="buscar"
+            class="search-input"
+            placeholder="Buscar libros..."
+            aria-label="Buscar libros"
+          />
+        </form>
+
+        <!-- Lista de enlaces de navegación (lado derecho) -->
+        <!-- ul para estructura semántica de lista -->
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Inicio</a></li>
+          <li><a href="tienda.html" class="nav-link">Tienda-online</a></li>
+          <li><a href="#" class="nav-link">Registro</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- Dividido en 3 secciones principales según especificaciones -->
+    <!-- ============================================ -->
+    <main class="main-content">
+      <!-- ============================================ -->
+      <!-- SECCIÓN 1: PRESENTACIÓN / HERO -->
+      <!-- Layout con Flexbox: Texto a la izquierda, imagen a la derecha -->
+      <!-- ============================================ -->
+      <section class="hero-section">
+        <div class="hero-container">
+          <!-- Contenedor de texto con presentación de la marca -->
+          <div class="hero-text">
+            <h2 class="hero-title">
+              Bienvenido <span class="highlight">a mi librería</span>
+            </h2>
+
+            <!-- Descripción de la propuesta de valor -->
+            <p class="hero-description">
+              Tu librería de confianza, un espacio único donde las historias
+              cobran vida. Aquí encontrarás una selección especial de libros que
+              despiertan la imaginación. Cada libro es una puerta abierta a un
+              mundo nuevo, y estamos aquí para ayudarte a encontrar tu próxima
+              gran aventura.
+            </p>
+
+            <p class="hero-description">
+              Además, ofrecemos recomendaciones y guías personalizadas para
+              ayudarte a elegir las mejores historias según tus preferencias. Te
+              invitamos a crear tu lista de deseos y hacer un seguimiento de tus
+              próximas lecturas. Navega por nuestro catálogo, descubre nuevas
+              joyas literarias, y recibe ofertas especiales.
+            </p>
+
+            <!-- Botón de llamada a la acción (CTA) -->
+            <a href="tienda.html" class="btn-primary">Explorar catálogo</a>
+          </div>
+
+          <!-- Imagen hero: Biblioteca clásica elegante -->
+          <div class="hero-image">
+            <img
+              src="images/hero-library.png"
+              alt="Interior de biblioteca clásica con estanterías de madera"
+              class="library-img"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- SECCIÓN 2: ARTÍCULOS DESTACADOS -->
+      <!-- Grid layout con 4 columnas para mostrar productos destacados -->
+      <!-- ============================================ -->
+      <section class="featured-section">
+        <div class="section-container">
+          <h2 class="section-title">Artículos destacados</h2>
+          <p class="section-subtitle">
+            Descubre las últimas novedades de los géneros más vendidos: ciencia
+            ficción, fantasía, romance y más
+          </p>
+
+          <!-- Grid de productos: 4 columnas, con gap uniforme -->
+          <div class="products-grid">
+            <!-- TARJETA DE PRODUCTO 1 -->
+            <!-- Estructura: Badge (opcional) → Imagen → Título → Descripción → Precio -->
+            <article class="product-card">
+              <h3 class="product-title">El Aliento de los Dioses</h3>
+              <div class="product-image-wrapper">
+                <img
+                  src="images/book1.png"
+                  alt="Portada del libro El Aliento de los Dioses"
+                  class="product-image"
+                />
+              </div>
+              <p class="product-description">
+                Brandon Sanderson<br />El primer libro de la saga Warbreaker
+              </p>
+              <div class="product-actions">
+                <p class="product-price">18,50 €</p>
+                <button class="add-to-cart-btn">
+                  <span class="cart-icon">🛒</span>
+                  Añadir
+                </button>
+              </div>
+            </article>
+
+            <!-- TARJETA DE PRODUCTO 2 -->
+            <article class="product-card">
+              <!-- Badge de etiqueta "Badge" en la esquina superior derecha -->
+              <span class="badge">Badge</span>
+              <h3 class="product-title">Juramentada</h3>
+              <div class="product-image-wrapper">
+                <img
+                  src="images/book2.png"
+                  alt="Portada del libro Juramentada"
+                  class="product-image"
+                />
+              </div>
+              <p class="product-description">
+                Brandon Sanderson<br />El Archivo de las Tormentas continua
+              </p>
+              <div class="product-actions">
+                <p class="product-price">19,90 €</p>
+                <button class="add-to-cart-btn">
+                  <span class="cart-icon">🛒</span>
+                  Añadir
+                </button>
+              </div>
+            </article>
+
+            <!-- TARJETA DE PRODUCTO 3 -->
+            <article class="product-card">
+              <h3 class="product-title">El Imperio Final</h3>
+              <div class="product-image-wrapper">
+                <img
+                  src="images/book3.png"
+                  alt="Portada del libro El Imperio Final"
+                  class="product-image"
+                />
+              </div>
+              <p class="product-description">
+                Brandon Sanderson<br />La saga Nacidos de la Bruma comienza
+              </p>
+              <div class="product-actions">
+                <p class="product-price">16,50 €</p>
+                <button class="add-to-cart-btn">
+                  <span class="cart-icon">🛒</span>
+                  Añadir
+                </button>
+              </div>
+            </article>
+
+            <!-- TARJETA DE PRODUCTO 4 -->
+            <article class="product-card">
+              <h3 class="product-title">Escuadrón</h3>
+              <div class="product-image-wrapper">
+                <img
+                  src="images/book4.png"
+                  alt="Portada del libro Escuadrón"
+                  class="product-image"
+                />
+              </div>
+              <p class="product-description">
+                Brandon Sanderson<br />Vuela hacia la libertad y la esperanza
+              </p>
+              <div class="product-actions">
+                <p class="product-price">17,90 €</p>
+                <button class="add-to-cart-btn">
+                  <span class="cart-icon">🛒</span>
+                  Añadir
+                </button>
+              </div>
+            </article>
+          </div>
+          <!-- Fin del grid de productos -->
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- SECCIÓN 3: ENCUENTRA TU TIENDA -->
+      <!-- Layout con Flexbox: Mapa a la izquierda, lista de tiendas a la derecha -->
+      <!-- ============================================ -->
+      <section class="store-locator">
+        <div class="section-container">
+          <h2 class="section-title">Encuentra tu tienda</h2>
+          <p class="section-subtitle">
+            Tenemos tiendas físicas donde puedes vivir la experiencia completa
+            de explorar nuestro catálogo
+          </p>
+
+          <!-- Contenedor flex para mapa y lista de tiendas -->
+          <div class="store-container">
+            <!-- Mapa ilustrado con ubicaciones -->
+            <div class="store-map">
+              <img
+                src="images/map.png"
+                alt="Mapa con ubicaciones de nuestras tiendas"
+                class="map-image"
+              />
+            </div>
+
+            <!-- Lista de tiendas con información de contacto -->
+            <div class="store-list">
+              <!-- Tienda 1 -->
+              <div class="store-item">
+                <h3 class="store-name">Librería Libro Alado Centro</h3>
+                <p class="store-address">Calle Mayor, 45<br />28013 Madrid</p>
+                <p class="store-distance">📍 2,3 km</p>
+              </div>
+
+              <!-- Tienda 2 -->
+              <div class="store-item">
+                <h3 class="store-name">Librería Libro Alado Norte</h3>
+                <p class="store-address">
+                  Avenida de la Castellana, 123<br />28046 Madrid
+                </p>
+                <p class="store-distance">📍 5,7 km</p>
+              </div>
+
+              <!-- Tienda 3 -->
+              <div class="store-item">
+                <h3 class="store-name">Librería Libro Alado Sur</h3>
+                <p class="store-address">
+                  Calle de Atocha, 89<br />28012 Madrid
+                </p>
+                <p class="store-distance">📍 3,1 km</p>
+              </div>
+            </div>
+          </div>
+          <!-- Fin del contenedor de tiendas -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- PIE DE PÁGINA -->
+    <!-- Grid de 3 columnas iguales -->
+    <!-- Columna 1: Enlaces de interés -->
+    <!-- Columna 2: Copyright -->
+    <!-- Columna 3: Redes sociales -->
+    <!-- ============================================ -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <!-- COLUMNA 1: Enlaces de interés -->
+        <div class="footer-column">
+          <h3 class="footer-title">Enlaces de interés</h3>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Política de privacidad</a></li>
+            <li><a href="#" class="footer-link">Cookies</a></li>
+            <li><a href="#" class="footer-link">Términos y condiciones</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMNA 2: Copyright -->
+        <div class="footer-column footer-center">
+          <p class="copyright">© 2026 Libro Alado</p>
+          <p class="copyright-text">Todos los derechos reservados</p>
+        </div>
+
+        <!-- COLUMNA 3: Redes sociales -->
+        <div class="footer-column">
+          <h3 class="footer-title">Síguenos</h3>
+          <div class="social-links">
+            <!-- Enlaces a redes sociales con iconos -->
+            <a href="#" class="social-link" aria-label="Instagram">📷</a>
+            <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+            <a href="#" class="social-link" aria-label="Facebook">📘</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
