@@ -952,6 +952,8 @@ body {
   }
   
   .sidebar {
+    position: static !important;
+    top: auto !important;
     width: 100%;
     margin-bottom: var(--spacing-lg);
   }
@@ -970,6 +972,116 @@ body {
 
 /* MOBILE (Hasta 600px) */
 @media (max-width: 600px) {
+  /* Header: Vertical */
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .logo {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /* Navbar: Menú hamburguesa */
+  .nav-container {
+    align-items: center;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block; /* Visible en móvil */
+    order: 1; /* Icono a la izquierda o donde corresponda */
+  }
+
+  /* "Buscador... de forma independiente debajo de la cabecera o del menú desplegado"
+     Si ponemos order elevado, irá al final. */
+  .search-form {
+    order: 3;
+    width: 100%;
+    margin-top: var(--spacing-md);
+  }
+
+  /* Menú de navegación */
+  .nav-links {
+    display: none; /* Oculto por defecto */
+    width: 100%;
+    flex-direction: column; /* Vertical */
+    order: 4;
+    background-color: var(--color-white);
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Clase activa para mostrar menú */
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 10px;
+  }
+
+  /* Home Page Layout Vertical */
+  .hero-container,
+  .store-container {
+    flex-direction: column;
+  }
+
+  .hero-text, .hero-image,
+  .store-map, .store-list {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Grid Productos: 1 columna */
+  .products-grid,
+  .store-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer: Apilado vertical */
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-column {
+    align-items: center;
+  }
+
+  .footer-column:last-child {
+    align-items: center;
+  }
+
+  .footer-center {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin: var(--spacing-md) 0;
+  }
+
+  /* Products Page Specifics */
+  /* "Visibilidad: El logotipo debe ocultarse" */
+  .store-page .logo {
+    display: none;
+  }
+
+  /* Fix sidebar sticky issue on mobile */
+  .sidebar {
+    position: static !important;
+    top: auto !important;
+    width: 100% !important;
+    margin-bottom: var(--spacing-lg);
+  }
+
   /* Header: Vertical */
   .header-content {
     flex-direction: column;
