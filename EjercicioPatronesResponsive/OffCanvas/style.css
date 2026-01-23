@@ -1,0 +1,77 @@
+/* Off Canvas */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+nav {
+    background-color: #333;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.c1 { /* Columna 1 - Sidebar Oculto */
+  position: absolute;
+  width: 250px;
+  height: 100vh;
+  -webkit-transition: -webkit-transform 0.3s ease-out;
+  transition: transform 0.3s ease-out;
+  z-index: 1;
+  background-color: #e74c3c; /* Rojo intenso para el menú lateral */
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+  
+  /* Oculto inicialmente a la izquierda */
+  -webkit-transform: translate(-250px, 0);
+  transform: translate(-250px, 0);
+}
+
+.c1.open {
+  /* Visible al añadir clase open */
+  -webkit-transform: translate(0, 0);
+  transform: translate(0, 0);
+}
+
+.c2 { /* Columna 2 - Contenido Principal */
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  background-color: #f1c40f; /* Amarillo para el contenido principal */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+@media (min-width: 600px) {
+  .container {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-flow: row nowrap;
+    flex-flow: row nowrap;
+  }
+
+  .c1 {
+    position: relative;
+    -webkit-transform: translate(0, 0);
+    transform: translate(0, 0); /* Siempre visible en escritorio */
+    width: 250px;
+  }
+  
+  .c2 {
+    position: relative;
+    width: calc(100% - 250px);
+    background-color: #3498db; /* Cambia a azul en escritorio para notar el cambio */
+    color: white;
+  }
+}

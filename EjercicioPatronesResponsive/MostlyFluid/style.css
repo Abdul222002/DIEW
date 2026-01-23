@@ -1,0 +1,71 @@
+/* Mostly Fluid */
+body {
+    font-family: sans-serif;
+    margin: 0;
+}
+
+nav {
+    background-color: #333;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.container {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-flow: row wrap;
+  flex-flow: row wrap;
+}
+
+.columna1,
+.columna2,
+.columna3,
+.columna4,
+.columna5 {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  border: 4px solid white; /* Separación visual */
+}
+
+/* Colores distintos para ver cómo fluyen */
+.columna1 { background-color: #e74c3c; } /* Rojo */
+.columna2 { background-color: #3498db; } /* Azul */
+.columna3 { background-color: #2ecc71; } /* Verde */
+.columna4 { background-color: #9b59b6; } /* Púrpura */
+.columna5 { background-color: #f1c40f; } /* Amarillo */
+
+@media (min-width: 600px) {
+  .columna2,
+  .columna3,
+  .columna4,
+  .columna5 {
+    width: 50%;
+  }
+}
+
+@media (min-width: 800px) {
+  .columna1 {
+    width: 60%;
+  }
+  .columna2 {
+    width: 40%;
+  }
+  .columna3,
+  .columna4,
+  .columna5 {
+    width: 33.3%;
+  }
+
+  .container {
+    width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #ddd; /* Fondo del contenedor */
+  }
+}

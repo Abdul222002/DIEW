@@ -17,7 +17,7 @@
     <!-- Enlace a la hoja de estilos externa -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="store-page">
     
     <!-- ============================================ -->
     <!-- CABECERA: Contiene el logo y nombre de marca -->
@@ -38,6 +38,10 @@
     <!-- ============================================ -->
     <nav class="main-nav">
         <div class="nav-container">
+             <!-- Botón de menú hamburguesa (visible solo en móvil) -->
+            <button class="menu-toggle" aria-label="Abrir menú">
+                ☰
+            </button>
             <form class="search-form" action="#" method="get">
                 <input 
                     type="search" 
@@ -516,5 +520,16 @@
         </div>
     </footer>
 
+    </footer>
+
+    <!-- Script para el menú de hamburguesa -->
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
 </body>
 </html>

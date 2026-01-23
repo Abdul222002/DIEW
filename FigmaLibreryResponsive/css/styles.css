@@ -897,152 +897,179 @@ body {
 }
 
 /* ============================================
+/* ============================================
    RESPONSIVE - MEDIA QUERIES
    Adapta el diseño a diferentes dispositivos
    ============================================ */
 
-/* TABLET (max-width: 1024px) */
+/* Menu Toggle Button (Default hidden on Desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--color-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* TABLET (601px - 1024px) */
 @media (max-width: 1024px) {
-  :root {
-    --spacing-2xl: 32px; /* Reducir espaciado grande */
+  /* Header: Logo separado a la izquierda y Nombre a la derecha */
+  .site-header .header-content {
+    justify-content: space-between;
   }
-
-  /* Header & Navegación */
+  
+  /* Navbar: Buscador debajo del menú */
   .nav-container {
-    flex-direction: column;
-    gap: var(--spacing-md);
+    flex-wrap: wrap; /* Asegura que los elementos puedan hacer wrap */
   }
-
-  .search-form {
-    width: 100%;
-    flex: auto;
-  }
-
+  
   .nav-links {
+    order: 1; /* Primero el menú (arriba) */
     width: 100%;
-    justify-content: center;
-    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    justify-content: center; /* Menú centrado o a la izquierda según prefieras, "horizontal" */
+    /* "El menú se mantiene en horizontal" */
+  }
+  
+  .search-form {
+    order: 2; /* Segundo el buscador (debajo) */
+    width: 100%;
+    max-width: 100%; /* Asegurar que ocupe todo */
+    flex: 0 0 100%;
   }
 
-  /* Store Page */
+  /* Footer: Se mantiene horizontal pero ajustamos gap */
+  .footer-container {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  /* Products Page: Sidebar y contenidos apilados */
   .store-layout {
     flex-direction: column;
   }
-
+  
   .sidebar {
     width: 100%;
-    flex: none;
-    position: relative; /* Cambiado de sticky a relative */
-    top: auto;
-    z-index: 1; /* Reducido z-index */
     margin-bottom: var(--spacing-lg);
   }
-
-  .products-area {
-    width: 100%;
+  
+  /* Catálogo: Filas de 2 o 3 productos */
+  .store-products-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* TABLET SMALL / MOBILE LARGE (max-width: 768px) */
-@media (max-width: 768px) {
-  /* Hero Section */
-  .hero-container {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-image {
-    max-width: 100%;
-  }
-
-  /* Grids de productos (2 columnas) */
-  .products-grid,
+@media (max-width: 800px) {
   .store-products-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  /* Footer */
-  .footer-container {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .footer-column {
-    align-items: center;
-  }
-
-  .footer-column:last-child {
-    align-items: center; /* Centrar redes sociales */
-  }
-
-  /* Decoración título footer centrada en todos */
-  .footer-title::after {
-    left: 50%;
-    transform: translateX(-50%);
-    right: auto;
-  }
-
-  /* Store Locator */
-  .store-container {
-    flex-direction: column;
-  }
-
-  .store-map,
-  .store-list {
-    max-width: 100%;
-    flex: auto;
-  }
 }
 
-/* MOBILE (max-width: 480px) */
-@media (max-width: 480px) {
-  /* Header */
+/* MOBILE (Hasta 600px) */
+@media (max-width: 600px) {
+  /* Header: Vertical */
   .header-content {
     flex-direction: column;
     text-align: center;
   }
-
-  .site-title {
-    font-size: 1.5rem;
-  }
-
+  
   .logo {
-    height: 60px;
+    margin-bottom: var(--spacing-sm);
   }
 
-  /* Nav Links - Stack vertical si hay muchos o font size menor */
-  .nav-links {
-    flex-direction: column;
-    gap: var(--spacing-sm);
+  /* Navbar: Menú hamburguesa */
+  .nav-container {
     align-items: center;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block; /* Visible en móvil */
+    order: 1; /* Icono a la izquierda o donde corresponda */
+  }
+  
+  /* "Buscador... de forma independiente debajo de la cabecera o del menú desplegado"
+     Si ponemos order elevado, irá al final. */
+  .search-form {
+    order: 3;
+    width: 100%;
+    margin-top: var(--spacing-md);
+  }
+
+  /* Menú de navegación */
+  .nav-links {
+    display: none; /* Oculto por defecto */
+    width: 100%;
+    flex-direction: column; /* Vertical */
+    order: 4;
+    background-color: var(--color-white);
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  /* Clase activa para mostrar menú */
+  .nav-links.active {
+    display: flex;
   }
 
   .nav-links li {
     width: 100%;
     text-align: center;
   }
-
-  .nav-link {
+  
+  .nav-links a {
     display: block;
-    padding: 8px 0;
+    padding: 10px;
   }
 
-  /* Grids de productos (1 columna) */
+  /* Home Page Layout Vertical */
+  .hero-container, 
+  .store-container {
+    flex-direction: column;
+  }
+  
+  .hero-text, .hero-image, 
+  .store-map, .store-list {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Grid Productos: 1 columna */
   .products-grid,
   .store-products-grid {
     grid-template-columns: 1fr;
   }
 
-  /* Ajustes generales */
-  .section-title {
-    font-size: 1.5rem;
+  /* Footer: Apilado vertical */
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .footer-column {
+    align-items: center;
+  }
+  
+  .footer-column:last-child {
+    align-items: center;
+  }
+  
+  .footer-center {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin: var(--spacing-md) 0;
+  }
+
+  /* Products Page Specifics */
+  /* "Visibilidad: El logotipo debe ocultarse" */
+  .store-page .logo {
+    display: none;
   }
 }
 
-/* ============================================
-   FIN DE LA HOJA DE ESTILOS
-   ============================================ */
