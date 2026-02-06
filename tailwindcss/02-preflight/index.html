@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice - Conceptos Base y Preflight</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .card-tag {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+        .card-tag.cdn {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        .card-tag.cli {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        .card-tag.recommended {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .info-box {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .info-box ul {
+            list-style-position: inside;
+            color: #666;
+            line-height: 2;
+        }
+        .info-box ul li {
+            margin-bottom: 8px;
+        }
+        .info-box code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Conceptos Base y Preflight</h1>
+            <p>Tutorial Completo de Tailwind CSS - Apartado 2</p>
+        </div>
+
+        <h2 class="section-title">🎯 Ejemplos Principales</h2>
+        
+        <div class="grid">
+            <a href="comparativa.html" class="card">
+                <div class="card-icon">🔍</div>
+                <h2>Comparativa Visual</h2>
+                <p>Comparación lado a lado entre HTML sin Tailwind y con Preflight aplicado. Ideal para entender el impacto visual del reset CSS.</p>
+                <span class="card-tag recommended">⭐ Empieza aquí</span>
+                <span class="card-tag cdn">CDN</span>
+            </a>
+
+            <a href="sin-tailwind.html" class="card">
+                <div class="card-icon">❌</div>
+                <h2>Sin Tailwind</h2>
+                <p>HTML puro con los estilos predeterminados del navegador. Muestra cómo se ven los elementos sin ningún framework CSS.</p>
+                <span class="card-tag">Referencia</span>
+            </a>
+
+            <a href="con-tailwind-preflight.html" class="card">
+                <div class="card-icon">🧹</div>
+                <h2>Con Preflight</h2>
+                <p>Mismo HTML pero con Tailwind aplicado. Observa cómo Preflight resetea todos los estilos a un estado neutral.</p>
+                <span class="card-tag cdn">CDN</span>
+            </a>
+        </div>
+
+        <h2 class="section-title">🎨 Enfoques de Estilizado</h2>
+        
+        <div class="grid">
+            <a href="con-utility-classes.html" class="card">
+                <div class="card-icon">🎯</div>
+                <h2>Utility Classes</h2>
+                <p>Ejemplo completo usando clases de utilidad de Tailwind. Demuestra el control total y explícito sobre cada elemento.</p>
+                <span class="card-tag cdn">CDN</span>
+                <span class="card-tag">Control Total</span>
+            </a>
+
+            <a href="src/index.html" class="card">
+                <div class="card-icon">🌐</div>
+                <h2>@layer base</h2>
+                <p>Estilos globales definidos con @layer base. Los elementos se estilizan automáticamente sin necesidad de clases en el HTML.</p>
+                <span class="card-tag cli">CLI</span>
+                <span class="card-tag">Estilos Globales</span>
+            </a>
+        </div>
+
+        <div class="info-box">
+            <h3>📖 Conceptos Clave</h3>
+            <ul>
+                <li><strong>Preflight:</strong> Sistema de reset CSS que elimina estilos predeterminados del navegador</li>
+                <li><strong>Utility Classes:</strong> Clases que aplican un único estilo CSS (ej: <code>text-4xl</code>, <code>font-bold</code>)</li>
+                <li><strong>@layer base:</strong> Directiva para definir estilos globales que se aplican automáticamente</li>
+                <li><strong>@apply:</strong> Directiva para usar utility classes dentro de CSS personalizado</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>🚀 Cómo Usar</h3>
+            <ul>
+                <li><strong>Archivos CDN:</strong> Simplemente haz clic en los enlaces de arriba</li>
+                <li><strong>Ejemplo CLI (@layer base):</strong> Requiere que el compilador esté corriendo (<code>npm run tailwind</code>)</li>
+                <li><strong>Documentación:</strong> Lee <code>README.md</code> para información detallada</li>
+                <li><strong>Resumen:</strong> Consulta <code>RESUMEN-COMPLETADO.md</code> para un overview completo</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>🎓 Orden Recomendado de Estudio</h3>
+            <ul>
+                <li><strong>1.</strong> Abre <code>comparativa.html</code> para ver la diferencia visual</li>
+                <li><strong>2.</strong> Explora <code>sin-tailwind.html</code> y <code>con-tailwind-preflight.html</code> individualmente</li>
+                <li><strong>3.</strong> Revisa <code>con-utility-classes.html</code> para ver cómo estilizar con Tailwind</li>
+                <li><strong>4.</strong> Estudia <code>src/index.html</code> y <code>src/css/tailwind.css</code> para entender @layer base</li>
+                <li><strong>5.</strong> Lee la documentación completa en <code>README.md</code></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

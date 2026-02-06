@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuentes Básicas - Tailwind CSS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">📝 Fuentes Básicas en Tailwind</h1>
+        
+        <!-- Fuente Sans (Por defecto) -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">font-sans (Por defecto)</h2>
+            <div class="font-sans bg-gray-50 p-6 rounded border-2 border-blue-200">
+                <p class="text-xl mb-2">Esta es la fuente Sans-Serif predeterminada de Tailwind</p>
+                <p class="text-gray-600">Limpia, moderna y fácil de leer en pantallas</p>
+                <p class="text-sm text-gray-500 mt-4">Fuente: ui-sans-serif, system-ui, sans-serif</p>
+            </div>
+        </section>
+
+
+        <!-- Fuente Serif -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">font-serif</h2>
+            <div class="font-serif bg-gray-50 p-6 rounded border-2 border-purple-200">
+                <p class="text-xl mb-2">Esta es la fuente Serif de Tailwind</p>
+                <p class="text-gray-600">Elegante y tradicional, ideal para textos largos y contenido editorial</p>
+                <p class="text-sm text-gray-500 mt-4">Fuente: ui-serif, Georgia, serif</p>
+            </div>
+        </section>
+
+        <!-- Fuente Mono -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">font-mono</h2>
+            <div class="font-mono bg-gray-50 p-6 rounded border-2 border-green-200">
+                <p class="text-xl mb-2">Esta es la fuente Monospace de Tailwind</p>
+                <p class="text-gray-600">Perfecta para código y datos técnicos</p>
+                <p class="text-sm text-gray-500 mt-4">Fuente: ui-monospace, Courier New, monospace</p>
+                <div class="mt-4 bg-gray-900 text-green-400 p-4 rounded">
+                    <code>function hello() {<br>&nbsp;&nbsp;console.log("Hola Mundo");<br>}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparativa -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Comparativa</h2>
+            <div class="space-y-4">
+                <div class="p-4 bg-blue-50 rounded">
+                    <p class="font-sans text-lg">font-sans: El veloz murciélago hindú comía feliz cardillo y kiwi</p>
+                </div>
+                <div class="p-4 bg-purple-50 rounded">
+                    <p class="font-serif text-lg">font-serif: El veloz murciélago hindú comía feliz cardillo y kiwi</p>
+                </div>
+                <div class="p-4 bg-green-50 rounded">
+                    <p class="font-mono text-lg">font-mono: El veloz murciélago hindú comía feliz cardillo y kiwi</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

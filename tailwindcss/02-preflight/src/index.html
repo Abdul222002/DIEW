@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilos Globales con @layer base</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="p-8 bg-gray-50">
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+        <!-- Estos elementos NO tienen clases, pero se ven estilizados gracias a @layer base -->
+        
+        <h1>Este H1 tiene estilo automático</h1>
+        <h2>Este H2 también tiene estilo automático</h2>
+        
+        <p>
+            Este párrafo se ve estilizado sin necesidad de añadir clases manualmente. 
+            Los estilos globales definidos en <code class="bg-gray-200 px-2 py-1 rounded text-sm font-mono">@layer base</code> 
+            se aplican automáticamente.
+        </p>
+        
+        <h3>Lista sin clases:</h3>
+        <ul>
+            <li>Elemento 1 - Tiene puntos automáticamente</li>
+            <li>Elemento 2 - Tiene espaciado automáticamente</li>
+            <li>Elemento 3 - Todo definido en @layer base</li>
+        </ul>
+        
+        <h3>Enlaces sin clases:</h3>
+        <p>
+            Visita <a href="#">este enlace</a> que tiene color y hover automáticos.
+        </p>
+        
+        <h3>Botones sin clases:</h3>
+        <button>Botón con estilo automático</button>
+        
+        <hr class="my-6 border-gray-300">
+        
+        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+            <h3 class="!text-green-700 !mb-2">💡 Ventaja de @layer base</h3>
+            <p class="!mb-0">
+                <strong class="font-bold text-green-700">No necesitas repetir clases:</strong> 
+                Todos los elementos del mismo tipo heredan automáticamente los estilos definidos en 
+                <code class="bg-green-100 px-2 py-1 rounded text-sm font-mono">@layer base</code>. 
+                Esto es útil para mantener consistencia en todo el proyecto.
+            </p>
+        </div>
+        
+        <hr class="my-6 border-gray-300">
+        
+        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+            <h3 class="!text-yellow-700 !mb-2">⚠️ Importante</h3>
+            <p class="!mb-0 !text-gray-700">
+                Puedes sobrescribir los estilos globales añadiendo clases específicas en el HTML. 
+                Por ejemplo, este párrafo usa <code class="bg-yellow-100 px-2 py-1 rounded text-sm font-mono">!mb-0</code> 
+                para eliminar el margen inferior definido globalmente.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

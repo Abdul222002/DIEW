@@ -1102,8 +1102,8 @@ body {
 
   .menu-toggle {
     display: block; /* Visible en móvil */
-    order: 1; /* Icono a la izquierda o donde corresponda */
-  }
+    order: 1; /* Icono a la izquierda o donde corresponda */ 
+  } 
   
   /* "Buscador... de forma independiente debajo de la cabecera o del menú desplegado"
      Si ponemos order elevado, irá al final. */

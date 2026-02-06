@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Fonts - Tailwind CSS</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@400;700;900&family=Fira+Code:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 to-purple-100 p-8 font-[Plus_Jakarta_Sans]">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-5xl font-bold text-center mb-8 text-gray-800">🎨 Fuentes Personalizadas con Google Fonts</h1>
+        
+        <!-- Explicación -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Cómo usar Google Fonts</h2>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-4">
+                <h3 class="font-bold text-blue-700 mb-2">Pasos:</h3>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                    <li>Ve a <a href="https://fonts.google.com" target="_blank" class="text-blue-600 underline">Google Fonts</a></li>
+                    <li>Selecciona una fuente y los estilos que necesites</li>
+                    <li>Copia los <code class="bg-blue-100 px-2 py-1 rounded text-sm">&lt;link&gt;</code> en el <code class="bg-blue-100 px-2 py-1 rounded text-sm">&lt;head&gt;</code></li>
+                    <li>Usa <code class="bg-blue-100 px-2 py-1 rounded text-sm">font-[Nombre_Fuente]</code> (con guiones bajos)</li>
+                </ol>
+            </div>
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                <p class="text-sm text-gray-700">
+                    ⚠️ <strong>Importante:</strong> Reemplaza espacios con guiones bajos <code class="bg-yellow-100 px-2 py-1 rounded">_</code>
+                </p>
+                <p class="text-sm text-gray-600 mt-2">
+                    ✅ Correcto: <code class="bg-green-100 px-2 py-1 rounded">font-[Plus_Jakarta_Sans]</code><br>
+                    ❌ Incorrecto: <code class="bg-red-100 px-2 py-1 rounded">font-[Plus Jakarta Sans]</code>
+                </p>
+            </div>
+        </section>
+
+        <!-- Plus Jakarta Sans -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Plus Jakarta Sans</h2>
+            <div class="font-[Plus_Jakarta_Sans] bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-lg border-2 border-indigo-200">
+                <h3 class="text-4xl font-bold mb-4 text-indigo-900">Fuente moderna y versátil</h3>
+                <p class="text-xl mb-4 text-gray-700">Esta es Plus Jakarta Sans, una fuente geométrica sans-serif perfecta para interfaces modernas.</p>
+                <div class="grid grid-cols-3 gap-4 mt-6">
+                    <div class="text-center p-4 bg-white rounded">
+                        <p class="font-light text-2xl mb-2">Light</p>
+                        <p class="text-sm text-gray-600">font-light (300)</p>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded">
+                        <p class="font-normal text-2xl mb-2">Regular</p>
+                        <p class="text-sm text-gray-600">font-normal (400)</p>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded">
+                        <p class="font-bold text-2xl mb-2">Bold</p>
+                        <p class="text-sm text-gray-600">font-bold (700)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 bg-gray-900 text-gray-100 p-4 rounded">
+                <code class="text-sm">
+                    &lt;body class="<span class="text-yellow-400">font-[Plus_Jakarta_Sans]</span>"&gt;
+                </code>
+            </div>
+        </section>
+
+        <!-- Playfair Display -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Playfair Display</h2>
+            <div class="font-[Playfair_Display] bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-lg border-2 border-purple-200">
+                <h3 class="text-5xl font-bold mb-4 text-purple-900">Elegancia Clásica</h3>
+                <p class="text-xl mb-4 text-gray-700 italic">Playfair Display es una fuente serif elegante, ideal para títulos y contenido editorial de alta calidad.</p>
+                <p class="text-lg text-gray-600">Perfecta para diseños que requieren un toque sofisticado y tradicional.</p>
+            </div>
+            <div class="mt-4 bg-gray-900 text-gray-100 p-4 rounded">
+                <code class="text-sm">
+                    &lt;h1 class="<span class="text-yellow-400">font-[Playfair_Display] text-5xl font-bold</span>"&gt;
+                </code>
+            </div>
+        </section>
+
+        <!-- Fira Code -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Fira Code</h2>
+            <div class="font-[Fira_Code] bg-gradient-to-r from-green-50 to-teal-50 p-8 rounded-lg border-2 border-green-200">
+                <h3 class="text-3xl font-bold mb-4 text-green-900">Fuente Monospace para Código</h3>
+                <p class="text-lg mb-4 text-gray-700">Fira Code incluye ligaduras especiales para programación.</p>
+                <div class="bg-gray-900 text-green-400 p-6 rounded-lg mt-4">
+                    <pre class="text-sm"><code>const greeting = (name) => {
+  return `Hello, ${name}!`;
+};
+
+// Ligaduras: != === => >= <=
+if (x !== y && a >= b) {
+console.log("Fira Code en acción"); 
+}</code></pre>
+                </div>
+            </div>
+            <div class="mt-4 bg-gray-900 text-gray-100 p-4 rounded">
+                <code class="text-sm">
+                    &lt;code class="<span class="text-yellow-400">font-[Fira_Code]</span>"&gt;
+                </code>
+            </div>
+        </section>
+
+        <!-- Fuentes Genéricas -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Fuentes Genéricas CSS</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="font-[cursive] bg-pink-50 p-6 rounded border-2 border-pink-200">
+                    <p class="text-2xl mb-2">font-[cursive]</p>
+                    <p class="text-gray-600">Fuente cursiva genérica del sistema</p>
+                </div>
+                <div class="font-[fantasy] bg-purple-50 p-6 rounded border-2 border-purple-200">
+                    <p class="text-2xl mb-2">font-[fantasy]</p>
+                    <p class="text-gray-600">Fuente decorativa genérica</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

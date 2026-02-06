@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Con Tailwind - Preflight Reset</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-8">
+    <div class="mb-8">
+        <h1>Este es un H1 con Tailwind (sin clases)</h1>
+        <h2>Este es un H2 con Tailwind (sin clases)</h2>
+        <p>Este es un párrafo. Preflight ha reseteado los estilos del navegador.</p>
+    </div>
+    
+    <div class="mb-8">
+        <h3 class="mb-2">Lista desordenada (sin clases):</h3>
+        <ul>
+            <li>Elemento 1 - Sin puntos (bullets)</li>
+            <li>Elemento 2 - Sin padding por defecto</li>
+            <li>Elemento 3 - Preflight ha reseteado el estilo</li>
+        </ul>
+    </div>
+    
+    <div class="mb-8">
+        <h3 class="mb-2">Enlaces (sin clases):</h3>
+        <a href="#">Este enlace NO es azul ni está subrayado</a>
+    </div>
+    
+    <div class="mb-8">
+        <h3 class="mb-2">Botón (sin clases):</h3>
+        <button>Botón sin estilo predeterminado</button>
+    </div>
+    
+    <hr class="my-4">
+    
+    <p class="text-sm"><strong>Observa:</strong> Preflight ha eliminado todos los estilos predeterminados. Los elementos se ven "planos" hasta que les apliques clases de Tailwind.</p>
+</body>
+</html>

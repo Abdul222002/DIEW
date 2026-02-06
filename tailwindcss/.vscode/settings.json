@@ -1,0 +1,144 @@
+{
+  // Tema suave y moderno para daltonismo rojo-verde
+  "workbench.colorTheme": "Visual Studio Dark",
+  
+  // Fuente más legible
+  "editor.fontSize": 15,
+  "editor.lineHeight": 22,
+  "editor.fontFamily": "'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace",
+  "editor.fontLigatures": true,
+  
+  // Espacios en blanco sutiles
+  "editor.renderWhitespace": "boundary",
+  
+  // Colorización de paréntesis desactivada (evita confusión)
+  "editor.bracketPairColorization.enabled": false,
+  
+  // Resaltar línea actual suavemente
+  "editor.renderLineHighlight": "all",
+  
+  // Cursor visible pero no agresivo
+  "editor.cursorWidth": 2,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  
+  // Minimap suave
+  "editor.minimap.enabled": true,
+  "editor.minimap.renderCharacters": false,
+  
+  // Bordes redondeados y suaves
+  "window.titleBarStyle": "custom",
+  "workbench.tree.indent": 16,
+  
+  // Colores personalizados SUAVES para daltonismo rojo-verde
+  "workbench.colorCustomizations": {
+    // Fondo suave (gris oscuro en lugar de negro puro)
+    "editor.background": "#1e1e1e",
+    "editor.foreground": "#d4d4d4",
+    
+    // Línea actual suave
+    "editor.lineHighlightBackground": "#2a2a2a",
+    "editor.lineHighlightBorder": "#00000000",
+    
+    // Selección suave
+    "editor.selectionBackground": "#3a5a7a",
+    "editor.selectionHighlightBackground": "#3a5a7a60",
+    
+    // Cursor cyan suave
+    "editorCursor.foreground": "#4ec9b0",
+    
+    // Números de línea suaves
+    "editorLineNumber.foreground": "#5a5a5a",
+    "editorLineNumber.activeForeground": "#c6c6c6",
+    
+    // Barra lateral suave
+    "sideBar.background": "#252526",
+    "sideBar.foreground": "#cccccc",
+    "sideBar.border": "#00000000",
+    
+    // Terminal con fondo suave
+    "terminal.background": "#1e1e1e",
+    "terminal.foreground": "#d4d4d4",
+    
+    // Colores accesibles para daltonismo (sin rojo/verde)
+    "terminal.ansiBlue": "#569cd6",
+    "terminal.ansiCyan": "#4ec9b0",
+    "terminal.ansiMagenta": "#c586c0",
+    "terminal.ansiYellow": "#dcdcaa",
+    "terminal.ansiWhite": "#d4d4d4",
+    
+    // Naranja en lugar de rojo
+    "terminal.ansiRed": "#ce9178",
+    "terminal.ansiBrightRed": "#f48771",
+    
+    // Cyan/turquesa en lugar de verde
+    "terminal.ansiGreen": "#4ec9b0",
+    "terminal.ansiBrightGreen": "#73daca",
+    
+    // Pestañas suaves
+    "tab.activeBackground": "#1e1e1e",
+    "tab.inactiveBackground": "#2d2d2d",
+    "tab.border": "#00000000",
+    
+    // Barra de estado suave
+    "statusBar.background": "#007acc",
+    "statusBar.foreground": "#ffffff",
+    "statusBar.noFolderBackground": "#68217a"
+  },
+  
+  // Sintaxis de colores SUAVES y accesibles
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": "string",
+        "settings": {
+          "foreground": "#ce9178"
+        }
+      },
+      {
+        "scope": "keyword",
+        "settings": {
+          "foreground": "#569cd6",
+          "fontStyle": ""
+        }
+      },
+      {
+        "scope": "comment",
+        "settings": {
+          "foreground": "#6a9955",
+          "fontStyle": "italic"
+        }
+      },
+      {
+        "scope": "variable",
+        "settings": {
+          "foreground": "#9cdcfe"
+        }
+      },
+      {
+        "scope": "function",
+        "settings": {
+          "foreground": "#dcdcaa"
+        }
+      },
+      {
+        "scope": "constant.numeric",
+        "settings": {
+          "foreground": "#b5cea8"
+        }
+      },
+      {
+        "scope": "entity.name.type",
+        "settings": {
+          "foreground": "#4ec9b0"
+        }
+      },
+      {
+        "scope": "support.type",
+        "settings": {
+          "foreground": "#4ec9b0"
+        }
+      }
+    ]
+  }
+}

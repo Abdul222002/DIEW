@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Flexbox - Tailwind CSS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Estilos personalizados para visualización */
+    .demo-box {
+      @apply border-2 border-blue-400 bg-blue-50 p-4 rounded;
+    }
+    .demo-item {
+      @apply bg-gradient-to-br from-purple-500 to-pink-500 text-white p-4 rounded-lg font-semibold text-center;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+  
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-8 shadow-lg">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl font-bold mb-2">06. Flexbox en Tailwind CSS</h1>
+      <p class="text-purple-100 text-lg">Sistema de layout unidimensional para alineación y distribución</p>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-12 space-y-16">
+
+    <!-- Sección 1: Activar Flexbox -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        1. Activar Flexbox
+      </h2>
+      <p class="text-gray-600 mb-6">
+        Para convertir un elemento en contenedor flex, usa la clase <code class="bg-gray-100 px-2 py-1 rounded text-pink-600 font-mono">flex</code>
+      </p>
+      
+      <div class="space-y-4">
+        <h3 class="text-xl font-semibold text-gray-700">Sin Flexbox (display: block)</h3>
+        <div class="border-2 border-gray-300 bg-gray-50 p-4 rounded-lg">
+          <div class="demo-item mb-2">Elemento 1</div>
+          <div class="demo-item mb-2">Elemento 2</div>
+          <div class="demo-item">Elemento 3</div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-700 mt-6">Con Flexbox (flex)</h3>
+        <div class="border-2 border-purple-400 bg-purple-50 p-4 rounded-lg flex">
+          <div class="demo-item">Elemento 1</div>
+          <div class="demo-item">Elemento 2</div>
+          <div class="demo-item">Elemento 3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Dirección -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        2. Dirección (flex-direction)
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- flex-row -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-row (por defecto)</h3>
+          <div class="border-2 border-blue-400 bg-blue-50 p-4 rounded-lg flex flex-row gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- flex-row-reverse -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-row-reverse</h3>
+          <div class="border-2 border-blue-400 bg-blue-50 p-4 rounded-lg flex flex-row-reverse gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- flex-col -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-col</h3>
+          <div class="border-2 border-green-400 bg-green-50 p-4 rounded-lg flex flex-col gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- flex-col-reverse -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-col-reverse</h3>
+          <div class="border-2 border-green-400 bg-green-50 p-4 rounded-lg flex flex-col-reverse gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Alineación Vertical (items-) -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        3. Alineación Vertical (items-)
+      </h2>
+      <p class="text-gray-600 mb-6">
+        Controla cómo se alinean los elementos en el <strong>eje transversal</strong>
+      </p>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- items-start -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">items-start</h3>
+          <div class="border-2 border-orange-400 bg-orange-50 p-4 rounded-lg flex items-start h-40 gap-2">
+            <div class="demo-item">Alto</div>
+            <div class="demo-item text-sm">Bajo</div>
+            <div class="demo-item">Medio</div>
+          </div>
+        </div>
+
+        <!-- items-center -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">items-center</h3>
+          <div class="border-2 border-orange-400 bg-orange-50 p-4 rounded-lg flex items-center h-40 gap-2">
+            <div class="demo-item">Alto</div>
+            <div class="demo-item text-sm">Bajo</div>
+            <div class="demo-item">Medio</div>
+          </div>
+        </div>
+
+        <!-- items-end -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">items-end</h3>
+          <div class="border-2 border-orange-400 bg-orange-50 p-4 rounded-lg flex items-end h-40 gap-2">
+            <div class="demo-item">Alto</div>
+            <div class="demo-item text-sm">Bajo</div>
+            <div class="demo-item">Medio</div>
+          </div>
+        </div>
+
+        <!-- items-stretch -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">items-stretch</h3>
+          <div class="border-2 border-orange-400 bg-orange-50 p-4 rounded-lg flex items-stretch h-40 gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Distribución Horizontal (justify-) -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        4. Distribución Horizontal (justify-)
+      </h2>
+      <p class="text-gray-600 mb-6">
+        Controla cómo se distribuyen los elementos en el <strong>eje principal</strong>
+      </p>
+      
+      <div class="space-y-6">
+        <!-- justify-start -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">justify-start (por defecto)</h3>
+          <div class="border-2 border-teal-400 bg-teal-50 p-4 rounded-lg flex justify-start gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- justify-center -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">justify-center</h3>
+          <div class="border-2 border-teal-400 bg-teal-50 p-4 rounded-lg flex justify-center gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- justify-end -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">justify-end</h3>
+          <div class="border-2 border-teal-400 bg-teal-50 p-4 rounded-lg flex justify-end gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- justify-between -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">justify-between</h3>
+          <div class="border-2 border-teal-400 bg-teal-50 p-4 rounded-lg flex justify-between">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- justify-around -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">justify-around</h3>
+          <div class="border-2 border-teal-400 bg-teal-50 p-4 rounded-lg flex justify-around">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- justify-evenly -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">justify-evenly</h3>
+          <div class="border-2 border-teal-400 bg-teal-50 p-4 rounded-lg flex justify-evenly">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Espaciado (gap-) -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        5. Espaciado entre Elementos (gap-)
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- gap-2 -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">gap-2 (8px)</h3>
+          <div class="border-2 border-indigo-400 bg-indigo-50 p-4 rounded-lg flex gap-2">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- gap-6 -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">gap-6 (24px)</h3>
+          <div class="border-2 border-indigo-400 bg-indigo-50 p-4 rounded-lg flex gap-6">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+
+        <!-- gap-x-8 -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">gap-x-8 (horizontal)</h3>
+          <div class="border-2 border-indigo-400 bg-indigo-50 p-4 rounded-lg flex flex-wrap gap-x-8">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+            <div class="demo-item">4</div>
+          </div>
+        </div>
+
+        <!-- gap-y-4 -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">gap-y-4 (vertical)</h3>
+          <div class="border-2 border-indigo-400 bg-indigo-50 p-4 rounded-lg flex flex-col gap-y-4">
+            <div class="demo-item">1</div>
+            <div class="demo-item">2</div>
+            <div class="demo-item">3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 6: Navbar Completo -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        6. Ejemplo Completo: Navbar con Flexbox
+      </h2>
+      
+      <div class="space-y-4">
+        <p class="text-gray-600">
+          Combinación de <code class="bg-gray-100 px-2 py-1 rounded text-pink-600 font-mono">flex</code>, 
+          <code class="bg-gray-100 px-2 py-1 rounded text-pink-600 font-mono">items-center</code>, 
+          <code class="bg-gray-100 px-2 py-1 rounded text-pink-600 font-mono">justify-between</code>, y 
+          <code class="bg-gray-100 px-2 py-1 rounded text-pink-600 font-mono">gap-</code>
+        </p>
+
+        <!-- Navbar Demo -->
+        <nav class="h-20 bg-slate-800 flex items-center justify-between px-10 rounded-lg shadow-lg">
+          <div class="h-14 w-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-2xl">
+            L
+          </div>
+          
+          <div class="text-white flex gap-10">
+            <a href="#" class="hover:text-purple-400 transition-colors">Inicio</a>
+            <a href="#" class="hover:text-purple-400 transition-colors">Acerca de</a>
+            <a href="#" class="hover:text-purple-400 transition-colors">Contacto</a>
+          </div>
+          
+          <a href="#" class="bg-amber-700 hover:bg-amber-600 text-white px-7 py-3 rounded-lg transition-colors">
+            Contáctame
+          </a>
+        </nav>
+
+        <!-- Código -->
+        <div class="bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto">
+          <pre class="text-sm"><code>&lt;nav class="h-20 bg-slate-800 flex items-center justify-between px-10"&gt;
+  &lt;div&gt;Logo&lt;/div&gt;
+  
+  &lt;div class="text-white flex gap-10"&gt;
+    &lt;a href="#"&gt;Inicio&lt;/a&gt;
+    &lt;a href="#"&gt;Acerca de&lt;/a&gt;
+    &lt;a href="#"&gt;Contacto&lt;/a&gt;
+  &lt;/div&gt;
+  
+  &lt;a href="#" class="bg-amber-700 text-white px-7 py-3 rounded-lg"&gt;
+    Contáctame
+  &lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 7: Alineación Individual (self-) -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        7. Alineación Individual (self-)
+      </h2>
+      <p class="text-gray-600 mb-6">
+        Sobrescribe la alineación de un solo elemento hijo
+      </p>
+      
+      <div class="border-2 border-rose-400 bg-rose-50 p-4 rounded-lg flex items-center h-40 gap-2">
+        <div class="demo-item">Normal (center)</div>
+        <div class="demo-item self-start">self-start</div>
+        <div class="demo-item self-end">self-end</div>
+        <div class="demo-item self-stretch">self-stretch</div>
+      </div>
+    </section>
+
+    <!-- Sección 8: Orden (order-) -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        8. Orden de los Elementos (order-)
+      </h2>
+      <p class="text-gray-600 mb-6">
+        Cambia el orden visual sin modificar el HTML
+      </p>
+      
+      <div class="border-2 border-cyan-400 bg-cyan-50 p-4 rounded-lg flex gap-2">
+        <div class="demo-item order-3">Primero en HTML (order-3)</div>
+        <div class="demo-item order-1">Segundo en HTML (order-1)</div>
+        <div class="demo-item order-2">Tercero en HTML (order-2)</div>
+      </div>
+    </section>
+
+    <!-- Sección 9: Crecimiento y Encogimiento -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        9. Crecimiento y Encogimiento
+      </h2>
+      
+      <div class="space-y-6">
+        <!-- flex-1 -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-1 (crece para ocupar espacio)</h3>
+          <div class="border-2 border-emerald-400 bg-emerald-50 p-4 rounded-lg flex gap-2">
+            <div class="demo-item">Fijo</div>
+            <div class="demo-item flex-1">flex-1 (crece)</div>
+            <div class="demo-item">Fijo</div>
+          </div>
+        </div>
+
+        <!-- flex-auto -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-auto</h3>
+          <div class="border-2 border-emerald-400 bg-emerald-50 p-4 rounded-lg flex gap-2">
+            <div class="demo-item flex-auto">flex-auto</div>
+            <div class="demo-item flex-auto">flex-auto con más contenido aquí</div>
+            <div class="demo-item flex-auto">flex-auto</div>
+          </div>
+        </div>
+
+        <!-- flex-none -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-none (no crece ni encoge)</h3>
+          <div class="border-2 border-emerald-400 bg-emerald-50 p-4 rounded-lg flex gap-2">
+            <div class="demo-item flex-1">flex-1</div>
+            <div class="demo-item flex-none">flex-none (tamaño fijo)</div>
+            <div class="demo-item flex-1">flex-1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 10: Ajuste de Línea (flex-wrap) -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        10. Ajuste de Línea (flex-wrap)
+      </h2>
+      
+      <div class="space-y-6">
+        <!-- flex-nowrap -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-nowrap (por defecto)</h3>
+          <div class="border-2 border-violet-400 bg-violet-50 p-4 rounded-lg flex flex-nowrap gap-2 overflow-x-auto">
+            <div class="demo-item flex-shrink-0 w-40">Item 1</div>
+            <div class="demo-item flex-shrink-0 w-40">Item 2</div>
+            <div class="demo-item flex-shrink-0 w-40">Item 3</div>
+            <div class="demo-item flex-shrink-0 w-40">Item 4</div>
+            <div class="demo-item flex-shrink-0 w-40">Item 5</div>
+            <div class="demo-item flex-shrink-0 w-40">Item 6</div>
+          </div>
+        </div>
+
+        <!-- flex-wrap -->
+        <div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-3">flex-wrap (permite múltiples líneas)</h3>
+          <div class="border-2 border-violet-400 bg-violet-50 p-4 rounded-lg flex flex-wrap gap-2">
+            <div class="demo-item w-40">Item 1</div>
+            <div class="demo-item w-40">Item 2</div>
+            <div class="demo-item w-40">Item 3</div>
+            <div class="demo-item w-40">Item 4</div>
+            <div class="demo-item w-40">Item 5</div>
+            <div class="demo-item w-40">Item 6</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 11: Ejemplo Práctico - Card Grid -->
+    <section class="bg-white rounded-2xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-purple-500 pb-3">
+        11. Ejemplo Práctico: Grid de Cards con Flexbox
+      </h2>
+      
+      <div class="flex flex-wrap gap-6">
+        <!-- Card 1 -->
+        <div class="flex-1 min-w-[280px] bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl shadow-lg p-6 text-white flex flex-col">
+          <div class="text-4xl mb-4">🚀</div>
+          <h3 class="text-2xl font-bold mb-2">Rápido</h3>
+          <p class="flex-1 text-blue-100 mb-4">
+            Flexbox hace que crear layouts sea increíblemente rápido y eficiente.
+          </p>
+          <button class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
+            Aprender más
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flex-1 min-w-[280px] bg-gradient-to-br from-pink-500 to-orange-500 rounded-xl shadow-lg p-6 text-white flex flex-col">
+          <div class="text-4xl mb-4">🎨</div>
+          <h3 class="text-2xl font-bold mb-2">Flexible</h3>
+          <p class="flex-1 text-pink-100 mb-4">
+            Alinea y distribuye elementos con facilidad usando clases simples.
+          </p>
+          <button class="bg-white text-orange-600 px-6 py-2 rounded-lg font-semibold hover:bg-pink-50 transition-colors">
+            Aprender más
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flex-1 min-w-[280px] bg-gradient-to-br from-green-500 to-teal-600 rounded-xl shadow-lg p-6 text-white flex flex-col">
+          <div class="text-4xl mb-4">💪</div>
+          <h3 class="text-2xl font-bold mb-2">Poderoso</h3>
+          <p class="flex-1 text-green-100 mb-4">
+            Crea interfaces complejas sin escribir CSS personalizado.
+          </p>
+          <button class="bg-white text-teal-600 px-6 py-2 rounded-lg font-semibold hover:bg-green-50 transition-colors">
+            Aprender más
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-8 mt-16">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-400">© 2026 Tutorial Tailwind CSS - Flexbox</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-purple-400 transition-colors">Documentación</a>
+        <a href="#" class="hover:text-purple-400 transition-colors">GitHub</a>
+        <a href="#" class="hover:text-purple-400 transition-colors">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

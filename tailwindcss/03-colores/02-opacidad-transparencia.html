@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opacidad y Transparencia - Tailwind CSS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-100 to-pink-100 p-8 min-h-screen">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">✨ Opacidad y Transparencia</h1>
+        
+        <!-- Explicación -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Sintaxis de Transparencia</h2>
+            <p class="text-gray-600 mb-4">
+                Usa la sintaxis <code class="bg-gray-200 px-2 py-1 rounded text-sm font-mono text-pink-600">/</code> 
+                seguida del porcentaje de opacidad para añadir transparencia a cualquier color.
+            </p>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="font-mono text-sm">
+                    <span class="text-blue-600 font-bold">text-pink-600/50</span> 
+                    → Color rosa con 50% de transparencia
+                </p>
+                <p class="font-mono text-sm mt-2">
+                    <span class="text-blue-600 font-bold">bg-black/90</span> 
+                    → Fondo negro con 90% de opacidad
+                </p>
+            </div>
+        </section>
+
+        <!-- Demostración de Opacidad en Texto -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Opacidad en Texto</h2>
+            <div class="space-y-4">
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-pink-600 text-2xl font-bold">text-pink-600 (100% opacidad)</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-pink-600/80 text-2xl font-bold">text-pink-600/80 (80% opacidad)</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-pink-600/60 text-2xl font-bold">text-pink-600/60 (60% opacidad)</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-pink-600/40 text-2xl font-bold">text-pink-600/40 (40% opacidad)</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-pink-600/20 text-2xl font-bold">text-pink-600/20 (20% opacidad)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demostración de Opacidad en Fondos -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Opacidad en Fondos</h2>
+            <div class="relative">
+                <!-- Imagen de fondo simulada con gradiente -->
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg"></div>
+                
+                <!-- Capas con diferentes opacidades -->
+                <div class="relative space-y-4 p-4">
+                    <div class="bg-black/90 text-white p-4 rounded">
+                        <p class="font-bold">bg-black/90 - Fondo negro con 90% opacidad</p>
+                        <p class="text-sm">Casi opaco, el fondo apenas se ve</p>
+                    </div>
+                    <div class="bg-black/70 text-white p-4 rounded">
+                        <p class="font-bold">bg-black/70 - Fondo negro con 70% opacidad</p>
+                        <p class="text-sm">El fondo se ve un poco más</p>
+                    </div>
+                    <div class="bg-black/50 text-white p-4 rounded">
+                        <p class="font-bold">bg-black/50 - Fondo negro con 50% opacidad</p>
+                        <p class="text-sm">Balance perfecto entre capa y fondo</p>
+                    </div>
+                    <div class="bg-black/30 text-white p-4 rounded">
+                        <p class="font-bold">bg-black/30 - Fondo negro con 30% opacidad</p>
+                        <p class="text-sm">El fondo se ve claramente</p>
+                    </div>
+                    <div class="bg-black/10 text-gray-800 p-4 rounded">
+                        <p class="font-bold">bg-black/10 - Fondo negro con 10% opacidad</p>
+                        <p class="text-sm">Casi transparente</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplo del Tutorial -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Ejemplo del Tutorial</h2>
+            <div class="bg-black/90 text-pink-900/20 p-8 rounded-lg text-center">
+                <h3 class="text-4xl font-bold mb-2">Título con transparencias</h3>
+                <p class="text-xl">bg-black/90 text-pink-900/20</p>
+            </div>
+            <div class="mt-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm font-mono text-gray-700">
+                    &lt;h1 class="<span class="text-blue-600">bg-black/90 text-pink-900/20</span>"&gt;Título con transparencias&lt;/h1&gt;
+                </p>
+            </div>
+        </section>
+
+        <!-- Efectos Creativos con Transparencia -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Efectos Creativos</h2>
+            
+            <!-- Tarjetas superpuestas -->
+            <div class="relative h-64 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg overflow-hidden">
+                <div class="absolute top-4 left-4 bg-white/90 p-6 rounded-lg shadow-lg max-w-xs">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Tarjeta con bg-white/90</h3>
+                    <p class="text-gray-600">Fondo blanco semi-transparente sobre gradiente</p>
+                </div>
+                
+                <div class="absolute bottom-4 right-4 bg-black/70 p-6 rounded-lg shadow-lg max-w-xs">
+                    <h3 class="text-xl font-bold text-white mb-2">Tarjeta con bg-black/70</h3>
+                    <p class="text-gray-200">Fondo negro semi-transparente sobre gradiente</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Referencia -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Tabla de Referencia de Opacidad</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="p-3 border-b font-semibold">Sintaxis</th>
+                            <th class="p-3 border-b font-semibold">Opacidad</th>
+                            <th class="p-3 border-b font-semibold">Ejemplo Visual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-3 border-b font-mono text-sm">color/100</td>
+                            <td class="p-3 border-b">100% (opaco)</td>
+                            <td class="p-3 border-b"><div class="bg-blue-500/100 h-8 w-24 rounded"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border-b font-mono text-sm">color/80</td>
+                            <td class="p-3 border-b">80%</td>
+                            <td class="p-3 border-b"><div class="bg-blue-500/80 h-8 w-24 rounded"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border-b font-mono text-sm">color/60</td>
+                            <td class="p-3 border-b">60%</td>
+                            <td class="p-3 border-b"><div class="bg-blue-500/60 h-8 w-24 rounded"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border-b font-mono text-sm">color/40</td>
+                            <td class="p-3 border-b">40%</td>
+                            <td class="p-3 border-b"><div class="bg-blue-500/40 h-8 w-24 rounded"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border-b font-mono text-sm">color/20</td>
+                            <td class="p-3 border-b">20%</td>
+                            <td class="p-3 border-b"><div class="bg-blue-500/20 h-8 w-24 rounded"></div></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-mono text-sm">color/0</td>
+                            <td class="p-3">0% (transparente)</td>
+                            <td class="p-3"><div class="bg-blue-500/0 h-8 w-24 rounded border-2 border-gray-300"></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Model Completo - Tailwind CSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-7xl mx-auto space-y-8">
+        <h1 class="text-4xl font-bold text-center mb-8">📦 Box Model y Layout</h1>
+        
+        <!-- Width -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Anchura (width)</h2>
+            <div class="space-y-4">
+                <div class="w-1/4 bg-blue-500 text-white p-4 rounded">w-1/4 (25%)</div>
+                <div class="w-1/2 bg-blue-600 text-white p-4 rounded">w-1/2 (50%)</div>
+                <div class="w-3/4 bg-blue-700 text-white p-4 rounded">w-3/4 (75%)</div>
+                <div class="w-full bg-blue-800 text-white p-4 rounded">w-full (100%)</div>
+                <div class="w-64 bg-green-600 text-white p-4 rounded">w-64 (256px = 64×4)</div>
+                <div class="w-[500px] bg-purple-600 text-white p-4 rounded">w-[500px] (arbitrario)</div>
+            </div>
+        </section>
+
+        <!-- Height -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Altura (height)</h2>
+            <div class="h-screen bg-gradient-to-b from-purple-100 to-pink-100 p-6 rounded">
+                <p class="text-lg font-semibold mb-4">Este contenedor tiene h-screen (100vh)</p>
+                <div class="grid grid-cols-4 gap-4 h-3/4">
+                    <div class="bg-red-500 text-white p-4 rounded flex items-center justify-center">h-3/4</div>
+                    <div class="h-32 bg-orange-500 text-white p-4 rounded flex items-center justify-center">h-32</div>
+                    <div class="h-48 bg-yellow-500 text-white p-4 rounded flex items-center justify-center">h-48</div>
+                    <div class="h-64 bg-green-500 text-white p-4 rounded flex items-center justify-center">h-64</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Padding -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Padding (Relleno Interno)</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-blue-500 p-10">
+                    <div class="bg-white p-4">p-10 (40px todos los lados)</div>
+                </div>
+                <div class="bg-green-500 px-10 py-4">
+                    <div class="bg-white p-4">px-10 py-4 (horizontal y vertical)</div>
+                </div>
+                <div class="bg-purple-500 pt-10 pb-4 pl-6 pr-2">
+                    <div class="bg-white p-4">pt-10 pb-4 pl-6 pr-2 (individual)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Margin -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Margin (Margen Externo)</h2>
+            <div class="bg-gray-200 p-4">
+                <div class="bg-blue-500 text-white p-4 m-4">m-4 (16px todos los lados)</div>
+                <div class="bg-green-500 text-white p-4 mx-auto w-1/2">mx-auto (centrado horizontal)</div>
+                <div class="bg-purple-500 text-white p-4 my-8">my-8 (32px vertical)</div>
+                <div class="bg-red-500 text-white p-4 -mt-4">-mt-4 (margen negativo)</div>
+            </div>
+        </section>
+
+        <!-- Borders -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Bordes</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="border-4 border-blue-500 p-4">border-4 border-blue-500</div>
+                <div class="border-8 border-red-500 border-dashed p-4">border-8 border-dashed</div>
+                <div class="border-4 border-green-500 border-dotted p-4">border-dotted</div>
+                <div class="border-x-8 border-purple-500 p-4">border-x-8 (horizontal)</div>
+                <div class="border-y-8 border-orange-500 p-4">border-y-8 (vertical)</div>
+                <div class="border-t-8 border-pink-500 p-4">border-t-8 (solo arriba)</div>
+            </div>
+        </section>
+
+        <!-- Space Between -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Espaciado entre Hijos (space-)</h2>
+            <div class="space-y-4">
+                <div class="bg-blue-500 text-white p-4 rounded">Elemento 1</div>
+                <div class="bg-blue-600 text-white p-4 rounded">Elemento 2</div>
+                <div class="bg-blue-700 text-white p-4 rounded">Elemento 3</div>
+            </div>
+            <p class="mt-4 text-sm text-gray-600">Este contenedor tiene space-y-4</p>
+        </section>
+
+        <!-- Divide Between -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Bordes entre Hijos (divide-)</h2>
+            <div class="flex divide-x-4 divide-blue-500">
+                <div class="px-8 py-4">Inicio</div>
+                <div class="px-8 py-4">Acerca de</div>
+                <div class="px-8 py-4">Contacto</div>
+            </div>
+        </section>
+
+        <!-- Card Example -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Ejemplo: Card Profesional</h2>
+            <div class="w-96 mx-auto my-8 border-2 border-gray-300 py-6 px-5 rounded-2xl space-y-6 shadow-xl">
+                <div class="w-full h-48 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg"></div>
+                <h3 class="text-3xl font-bold">¡Título Card!</h3>
+                <p class="text-gray-600">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut fuga temporibus consectetur libero impedit.</p>
+                <a href="#" class="block bg-blue-600 hover:bg-blue-700 text-white text-center py-4 rounded-full transition-colors">Leer más</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

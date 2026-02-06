@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice - Colores y Personalización</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .card-tag {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+        .card-tag.recommended {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .info-box {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .info-box ul {
+            list-style-position: inside;
+            color: #666;
+            line-height: 2;
+        }
+        .info-box ul li {
+            margin-bottom: 8px;
+        }
+        .info-box code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Colores y Personalización</h1>
+            <p>Tutorial Completo de Tailwind CSS - Apartado 3</p>
+        </div>
+
+        <h2 class="section-title">📚 Ejemplos Principales</h2>
+        
+        <div class="grid">
+            <a href="01-colores-basicos.html" class="card">
+                <div class="card-icon">🎨</div>
+                <h2>Colores Básicos</h2>
+                <p>Aprende a usar colores de texto, fondo y borde. Explora la paleta completa de Tailwind y las intensidades de 50 a 950.</p>
+                <span class="card-tag recommended">⭐ Empieza aquí</span>
+            </a>
+
+            <a href="02-opacidad-transparencia.html" class="card">
+                <div class="card-icon">✨</div>
+                <h2>Opacidad y Transparencia</h2>
+                <p>Domina la sintaxis de transparencia con la barra inclinada (/). Crea efectos visuales impresionantes con opacidad.</p>
+                <span class="card-tag">Efectos</span>
+            </a>
+
+            <a href="03-herencia-estilos.html" class="card">
+                <div class="card-icon">🔗</div>
+                <h2>Herencia de Estilos</h2>
+                <p>Entiende qué propiedades se heredan y cuáles no. Aprende a agrupar estilos eficientemente.</p>
+                <span class="card-tag">Conceptos</span>
+            </a>
+
+            <a href="04-valores-personalizados.html" class="card">
+                <div class="card-icon">🎯</div>
+                <h2>Valores Personalizados</h2>
+                <p>Usa colores de marca exactos con arbitrary values. Aprende a usar corchetes [] para colores personalizados.</p>
+                <span class="card-tag">Avanzado</span>
+            </a>
+
+            <a href="05-iconos-svg.html" class="card">
+                <div class="card-icon">🖼️</div>
+                <h2>Iconos SVG</h2>
+                <p>Controla iconos SVG con Tailwind. Aplica colores de marca, tamaños y efectos a tus iconos.</p>
+                <span class="card-tag">Práctico</span>
+            </a>
+        </div>
+
+        <div class="info-box">
+            <h3>📖 Conceptos Clave</h3>
+            <ul>
+                <li><strong>Paleta de Colores:</strong> Tailwind incluye colores desde 50 (claro) hasta 950 (oscuro)</li>
+                <li><strong>Sintaxis de Color:</strong> <code>propiedad-color-intensidad</code> (ej: <code>text-blue-500</code>)</li>
+                <li><strong>Opacidad:</strong> Usa <code>/</code> para transparencia (ej: <code>bg-black/50</code>)</li>
+                <li><strong>Arbitrary Values:</strong> Usa <code>[]</code> para colores personalizados (ej: <code>bg-[#1877f2]</code>)</li>
+                <li><strong>Herencia:</strong> Propiedades de texto se heredan, propiedades de caja NO</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>🎓 Orden Recomendado de Estudio</h3>
+            <ul>
+                <li><strong>1.</strong> <code>01-colores-basicos.html</code> - Fundamentos de la paleta de colores</li>
+                <li><strong>2.</strong> <code>02-opacidad-transparencia.html</code> - Efectos con transparencia</li>
+                <li><strong>3.</strong> <code>03-herencia-estilos.html</code> - Entender la herencia CSS</li>
+                <li><strong>4.</strong> <code>04-valores-personalizados.html</code> - Colores de marca personalizados</li>
+                <li><strong>5.</strong> <code>05-iconos-svg.html</code> - Aplicación práctica con SVG</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>💡 Tips Importantes</h3>
+            <ul>
+                <li><strong>Consulta la documentación:</strong> Siempre revisa <a href="https://tailwindcss.com/docs/customizing-colors" target="_blank" style="color: #667eea; text-decoration: underline;">Colors en Tailwind</a></li>
+                <li><strong>Usa intensidades apropiadas:</strong> 500 es el color base, 50-400 son claros, 600-950 son oscuros</li>
+                <li><strong>Contraste de texto:</strong> Usa colores claros (50-400) con texto oscuro, y colores oscuros (600-950) con texto blanco</li>
+                <li><strong>Arbitrary values para casos únicos:</strong> Si usas un color muchas veces, considera configurarlo en Tailwind</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

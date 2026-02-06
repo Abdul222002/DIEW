@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colores Básicos - Tailwind CSS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">🎨 Colores Básicos en Tailwind</h1>
+        
+        <!-- Sección: Colores de Texto -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Colores de Texto (text-*)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-red-500 font-bold text-xl">text-red-500</p>
+                    <p class="text-sm text-gray-600">Rojo medio</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-blue-600 font-bold text-xl">text-blue-600</p>
+                    <p class="text-sm text-gray-600">Azul intenso</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-green-500 font-bold text-xl">text-green-500</p>
+                    <p class="text-sm text-gray-600">Verde medio</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-purple-600 font-bold text-xl">text-purple-600</p>
+                    <p class="text-sm text-gray-600">Púrpura intenso</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-pink-600 font-bold text-xl">text-pink-600</p>
+                    <p class="text-sm text-gray-600">Rosa intenso</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-yellow-600 font-bold text-xl">text-yellow-600</p>
+                    <p class="text-sm text-gray-600">Amarillo oscuro</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-indigo-600 font-bold text-xl">text-indigo-600</p>
+                    <p class="text-sm text-gray-600">Índigo intenso</p>
+                </div>
+                <div class="p-4 bg-gray-50 rounded">
+                    <p class="text-orange-600 font-bold text-xl">text-orange-600</p>
+                    <p class="text-sm text-gray-600">Naranja intenso</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Colores de Fondo -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Colores de Fondo (bg-*)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-red-500 p-4 rounded text-white font-bold text-center">
+                    bg-red-500
+                </div>
+                <div class="bg-blue-600 p-4 rounded text-white font-bold text-center">
+                    bg-blue-600
+                </div>
+                <div class="bg-green-500 p-4 rounded text-white font-bold text-center">
+                    bg-green-500
+                </div>
+                <div class="bg-purple-600 p-4 rounded text-white font-bold text-center">
+                    bg-purple-600
+                </div>
+                <div class="bg-pink-600 p-4 rounded text-white font-bold text-center">
+                    bg-pink-600
+                </div>
+                <div class="bg-yellow-500 p-4 rounded text-gray-800 font-bold text-center">
+                    bg-yellow-500
+                </div>
+                <div class="bg-indigo-600 p-4 rounded text-white font-bold text-center">
+                    bg-indigo-600
+                </div>
+                <div class="bg-orange-600 p-4 rounded text-white font-bold text-center">
+                    bg-orange-600
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Colores de Borde -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Colores de Borde (border-*)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-4 border-4 border-red-500 rounded bg-white">
+                    <p class="font-bold text-center">border-red-500</p>
+                </div>
+                <div class="p-4 border-4 border-blue-600 rounded bg-white">
+                    <p class="font-bold text-center">border-blue-600</p>
+                </div>
+                <div class="p-4 border-4 border-green-500 rounded bg-white">
+                    <p class="font-bold text-center">border-green-500</p>
+                </div>
+                <div class="p-4 border-4 border-purple-600 rounded bg-white">
+                    <p class="font-bold text-center">border-purple-600</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Intensidades de Color -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Intensidades (50-950)</h2>
+            <p class="text-gray-600 mb-4">Cada color tiene 10 intensidades: 50 (más claro) a 950 (más oscuro)</p>
+            
+            <h3 class="text-lg font-semibold mb-3 text-gray-700">Ejemplo con Azul (blue)</h3>
+            <div class="grid grid-cols-5 md:grid-cols-10 gap-2">
+                <div class="bg-blue-50 p-3 rounded text-center text-xs font-bold text-gray-800">50</div>
+                <div class="bg-blue-100 p-3 rounded text-center text-xs font-bold text-gray-800">100</div>
+                <div class="bg-blue-200 p-3 rounded text-center text-xs font-bold text-gray-800">200</div>
+                <div class="bg-blue-300 p-3 rounded text-center text-xs font-bold text-gray-800">300</div>
+                <div class="bg-blue-400 p-3 rounded text-center text-xs font-bold text-white">400</div>
+                <div class="bg-blue-500 p-3 rounded text-center text-xs font-bold text-white">500</div>
+                <div class="bg-blue-600 p-3 rounded text-center text-xs font-bold text-white">600</div>
+                <div class="bg-blue-700 p-3 rounded text-center text-xs font-bold text-white">700</div>
+                <div class="bg-blue-800 p-3 rounded text-center text-xs font-bold text-white">800</div>
+                <div class="bg-blue-900 p-3 rounded text-center text-xs font-bold text-white">900</div>
+            </div>
+
+            <h3 class="text-lg font-semibold mb-3 mt-6 text-gray-700">Ejemplo con Rojo (red)</h3>
+            <div class="grid grid-cols-5 md:grid-cols-10 gap-2">
+                <div class="bg-red-50 p-3 rounded text-center text-xs font-bold text-gray-800">50</div>
+                <div class="bg-red-100 p-3 rounded text-center text-xs font-bold text-gray-800">100</div>
+                <div class="bg-red-200 p-3 rounded text-center text-xs font-bold text-gray-800">200</div>
+                <div class="bg-red-300 p-3 rounded text-center text-xs font-bold text-gray-800">300</div>
+                <div class="bg-red-400 p-3 rounded text-center text-xs font-bold text-white">400</div>
+                <div class="bg-red-500 p-3 rounded text-center text-xs font-bold text-white">500</div>
+                <div class="bg-red-600 p-3 rounded text-center text-xs font-bold text-white">600</div>
+                <div class="bg-red-700 p-3 rounded text-center text-xs font-bold text-white">700</div>
+                <div class="bg-red-800 p-3 rounded text-center text-xs font-bold text-white">800</div>
+                <div class="bg-red-900 p-3 rounded text-center text-xs font-bold text-white">900</div>
+            </div>
+        </section>
+
+        <!-- Ejemplo Combinado -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Ejemplo Combinado</h2>
+            <div class="bg-red-900 text-white p-6 rounded-lg">
+                <h3 class="text-2xl font-bold mb-2">bg-red-900 text-white</h3>
+                <p class="text-lg">Fondo rojo oscuro con texto blanco</p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

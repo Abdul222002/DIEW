@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herencia de Estilos - Tailwind CSS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">🔗 Agrupación y Herencia de Estilos</h1>
+        
+        <!-- Explicación -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">¿Qué se hereda y qué no?</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                    <h3 class="text-lg font-bold text-green-700 mb-2">✅ SÍ se heredan</h3>
+                    <p class="text-gray-700 mb-2">Propiedades relacionadas con <strong>texto</strong>:</p>
+                    <ul class="list-disc list-inside space-y-1 text-gray-600">
+                        <li><code class="bg-green-100 px-2 py-1 rounded text-sm">text-color</code></li>
+                        <li><code class="bg-green-100 px-2 py-1 rounded text-sm">font-bold</code></li>
+                        <li><code class="bg-green-100 px-2 py-1 rounded text-sm">italic</code></li>
+                        <li><code class="bg-green-100 px-2 py-1 rounded text-sm">text-center</code></li>
+                        <li><code class="bg-green-100 px-2 py-1 rounded text-sm">uppercase</code></li>
+                    </ul>
+                </div>
+                
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                    <h3 class="text-lg font-bold text-red-700 mb-2">❌ NO se heredan</h3>
+                    <p class="text-gray-700 mb-2">Propiedades de <strong>caja/layout</strong>:</p>
+                    <ul class="list-disc list-inside space-y-1 text-gray-600">
+                        <li><code class="bg-red-100 px-2 py-1 rounded text-sm">bg-color</code></li>
+                        <li><code class="bg-red-100 px-2 py-1 rounded text-sm">padding</code></li>
+                        <li><code class="bg-red-100 px-2 py-1 rounded text-sm">margin</code></li>
+                        <li><code class="bg-red-100 px-2 py-1 rounded text-sm">border</code></li>
+                        <li><code class="bg-red-100 px-2 py-1 rounded text-sm">width/height</code></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplo: Propiedades que SÍ se heredan -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Ejemplo: Propiedades que SÍ se heredan</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3 text-gray-700">Color de texto (text-green-500)</h3>
+                <div class="text-green-500 bg-gray-50 p-6 rounded border-2 border-green-200">
+                    <p class="mb-2">Este texto hereda el color verde del padre</p>
+                    <p class="mb-2">Este también hereda el color verde</p>
+                    <p>Todos los hijos heredan automáticamente</p>
+                </div>
+                <div class="mt-2 bg-blue-50 p-3 rounded">
+                    <code class="text-sm font-mono text-gray-700">
+                        &lt;div class="<span class="text-blue-600">text-green-500</span>"&gt;<br>
+                        &nbsp;&nbsp;&lt;p&gt;Este texto hereda el color verde&lt;/p&gt;<br>
+                        &lt;/div&gt;
+                    </code>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3 text-gray-700">Peso de fuente (font-bold)</h3>
+                <div class="font-bold bg-gray-50 p-6 rounded border-2 border-purple-200">
+                    <p class="mb-2">Este texto hereda font-bold del padre</p>
+                    <p class="mb-2">Este también es negrita</p>
+                    <p>Todos en negrita automáticamente</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold mb-3 text-gray-700">Alineación de texto (text-center)</h3>
+                <div class="text-center bg-gray-50 p-6 rounded border-2 border-indigo-200">
+                    <p class="mb-2">Este texto está centrado</p>
+                    <p class="mb-2">Este también está centrado</p>
+                    <p>Todos heredan la alineación</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplo: Propiedades que NO se heredan -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Ejemplo: Propiedades que NO se heredan</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3 text-gray-700">Color de fondo (bg-blue-500)</h3>
+                <div class="bg-blue-500 p-6 rounded">
+                    <div class="bg-white p-4 rounded mb-3">
+                        <p class="text-gray-700">Este hijo tiene su propio fondo blanco</p>
+                        <p class="text-gray-600 text-sm">NO hereda el bg-blue-500 del padre</p>
+                    </div>
+                    <div class="bg-white p-4 rounded">
+                        <p class="text-gray-700">Este también necesita su propio bg-white</p>
+                        <p class="text-gray-600 text-sm">El fondo azul NO se hereda</p>
+                    </div>
+                </div>
+                <div class="mt-2 bg-yellow-50 border-l-4 border-yellow-500 p-3 rounded">
+                    <p class="text-sm text-gray-700">
+                        ⚠️ Los hijos están <strong>dentro</strong> de la caja azul, pero NO heredan el color de fondo.
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold mb-3 text-gray-700">Padding y Margin</h3>
+                <div class="p-8 bg-purple-100 rounded border-2 border-purple-300">
+                    <div class="bg-white p-4 rounded">
+                        <p class="text-gray-700">Este hijo NO hereda el padding del padre</p>
+                        <p class="text-gray-600 text-sm">Cada elemento necesita su propio padding</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplo del Tutorial -->
+        <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Ejemplo del Tutorial</h2>
+            
+            <div class="text-green-500 bg-black p-6 rounded">
+                <p class="mb-2">Este texto hereda el color verde</p>
+                <p>Este también</p>
+            </div>
+            
+            <div class="mt-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <code class="text-sm font-mono text-gray-700">
+                    &lt;div class="<span class="text-blue-600">text-green-500 bg-black</span>"&gt;<br>
+                    &nbsp;&nbsp;&lt;p&gt;Este texto hereda el color verde&lt;/p&gt;<br>
+                    &nbsp;&nbsp;&lt;p&gt;Este también&lt;/p&gt;<br>
+                    &lt;/div&gt;
+                </code>
+            </div>
+        </section>
+
+        <!-- Ejemplo Práctico: Tarjeta de Perfil -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Ejemplo Práctico: Tarjeta de Perfil</h2>
+            
+            <div class="text-gray-700 text-center bg-gradient-to-br from-purple-500 to-pink-500 p-8 rounded-lg">
+                <!-- El text-gray-700 y text-center se heredan a todos los hijos -->
+                <!-- Pero el fondo degradado NO se hereda -->
+                
+                <div class="bg-white/90 p-6 rounded-lg inline-block">
+                    <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4"></div>
+                    <h3 class="text-2xl font-bold mb-1">Juan Pérez</h3>
+                    <p class="text-sm mb-4">Desarrollador Web</p>
+                    <button class="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition-colors">
+                        Contactar
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-4 bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                <p class="text-sm text-gray-700">
+                    💡 <strong>Observa:</strong> El <code class="bg-green-100 px-2 py-1 rounded">text-center</code> 
+                    del div padre se hereda a todos los elementos internos, pero cada elemento necesita 
+                    especificar su propio <code class="bg-green-100 px-2 py-1 rounded">bg-color</code>.
+                </p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
